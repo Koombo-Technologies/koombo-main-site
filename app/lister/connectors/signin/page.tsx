@@ -30,7 +30,7 @@ export default function ConnectorSignInPage() {
     }
     localStorage.setItem('connector_token', data.token);
     localStorage.setItem('connector_id', connectorId);
-    window.location.replace(`/lister/connectors/dashboard?connector=${encodeURIComponent(connectorId)}`);
+    window.location.replace(`/about/connectors/dashboard?connector=${encodeURIComponent(connectorId)}`);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

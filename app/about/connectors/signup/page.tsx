@@ -1,4 +1,3 @@
-
 'use client';
 
 import { FormEvent, Suspense, useRef, useState } from 'react';
@@ -79,6 +78,7 @@ function ConnectorSignUpForm() {
       const response = await fetch(`${getApiBaseUrl()}/api/connectors/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           fullName,
           username: username || undefined,

@@ -6,7 +6,7 @@ export default function KoomboFooter() {
       title: 'Product',
       links: [
         { label: 'Shop', href: '/' },
-        { label: 'Live Shopping', href: '/rider' },
+        { label: 'Video Shopping', href: '/rider' },
         { label: 'Vendors', href: '/seller/setup' },
         { label: 'Mobile App', href: '/watch-demo' },
         { label: 'What\'s New', href: '/about' },

@@ -277,17 +277,17 @@ export default function ConnectorsPage() {
       className="koombo min-h-screen overflow-x-clip bg-white text-[#20201F]"
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 
         #koombo-connectors-page {
-          font-family: 'Lufga', 'Inter', system-ui, sans-serif;
+          font-family: var(--font-jakarta), sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
           text-rendering: optimizeLegibility;
         }
 
         #koombo-connectors-page .heading-font {
-          font-family: 'Lufga', 'Inter', system-ui, sans-serif !important;
+          font-family: var(--font-jakarta), sans-serif !important;
           font-weight: 900 !important;
           letter-spacing: -0.045em !important;
         }
@@ -298,7 +298,7 @@ export default function ConnectorsPage() {
           max-width: 100% !important;
           margin: 0 0 10px !important;
           padding: 0 !important;
-          font-family: 'Lufga', 'Inter', system-ui, sans-serif !important;
+          font-family: var(--font-jakarta), sans-serif !important;
           font-size: clamp(2.8rem, 4.8vw, 4.5rem) !important;
           font-weight: 900 !important;
           line-height: 0.98 !important;

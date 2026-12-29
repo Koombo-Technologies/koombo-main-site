@@ -102,7 +102,7 @@ const CONTENT: Record<'sell' | 'shop', { title: ReactNode; sub: string; cta: str
     sub: 'Discover amazing products, connect with businesses, and shop directly from the people you love.',
     cta: 'Explore Koombo',
     CtaIcon: Bag,
-    feats: [{ I: Shield, t: 'Shop safely', d: 'Buyer protection' }, { I: Tv, t: 'Discover', d: 'Videos and live shops' }, { I: Bag, t: 'Shop easily', d: 'Convenient checkout' }],
+    feats: [{ I: Shield, t: 'Shop safely', d: 'Buyer protection' }, { I: Tv, t: 'Discover', d: 'Product videos and demos' }, { I: Bag, t: 'Shop easily', d: 'Convenient checkout' }],
   },
 };
 
@@ -131,7 +131,7 @@ const SLIDES: Record<Mode, Slide[]> = {
     { src: '/koombo.jpeg', alt: 'A business owner preparing packages for delivery', title: 'Order Dispatched', meta: 'GH₵ 320', note: 'Ready for pickup and delivery' },
     { src: '/june.jpg', alt: 'A vendor managing stock and sales', title: 'Payout Ready', meta: 'GH₵ 1,240', note: 'Transferred to your account' },
     { src: '/connect.jpg', alt: 'A seller connecting with buyers and promoting products', title: 'New Followers', meta: '+12', note: 'Your shop is gaining traction' },
-    { src: '/s.jpg', alt: 'A local business opening its shop for customers', title: 'Live Shop Open', meta: '248', note: 'Visitors browsing right now' },
+    { src: '/s.jpg', alt: 'A local business sharing a product video', title: 'Video Published', meta: '248', note: 'Views this week' },
   ],
 };
 
@@ -293,7 +293,7 @@ function HeroImage({ mode = 'shop' }: { mode?: Mode }) {
                   <Heart />
                 </button>
               ) : (
-                <span className="flex h-10 shrink-0 items-center rounded-full bg-[#EDE5FA] px-3 text-xs font-bold text-[#4C1D95]">Live</span>
+                <span className="flex h-10 shrink-0 items-center rounded-full bg-[#EDE5FA] px-3 text-xs font-bold text-[#4C1D95]">Published</span>
               )}
             </div>
           </div>
@@ -376,8 +376,8 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
       <style>{`
         html { scroll-behavior: smooth; scroll-padding-top: 100px; }
         .koombo-nav-link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; color: #101820; transition: color .25s ease; }
-        .koombo-nav-link::after { position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; border-radius: 2px; background: #6D28D9; content: ''; transition: width .3s ease; }
-        .koombo-nav-link:hover, .koombo-nav-link.active { color: #6D28D9; }
+        .koombo-nav-link::after { position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; border-radius: 2px; background: #6B21A8; content: ''; transition: width .3s ease; }
+        .koombo-nav-link:hover, .koombo-nav-link.active { color: #101820; }
         .koombo-nav-link:hover::after, .koombo-nav-link.active::after { width: 100%; }
         .koombo-cta { transition: transform .25s ease, background-color .25s ease; }
         .koombo-cta:hover { transform: translateY(-2px); }

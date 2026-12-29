@@ -76,9 +76,9 @@ export default function BookDemoPage() {
           font-weight: 500;
         }
         .kb-input:focus {
-          border-color: #6D28D9;
+          border-color: #6B21A8;
           background-color: #FFFFFF;
-          box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.08);
+          box-shadow: 0 0 0 4px rgba(107, 33, 168, 0.08);
         }
         
         /* Custom Scrollbar for time slots */

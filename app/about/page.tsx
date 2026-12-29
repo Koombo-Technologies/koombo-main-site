@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Inter } from 'next/font/google';
 import SiteHeader from '../components/SiteHeader';
 import Footer from '../components/Footer';
 import {
@@ -21,11 +20,6 @@ import {
   Users,
   Video,
 } from 'lucide-react';
-
-const body = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-});
 
 /* -------------------------------------------------------------------------- */
 /* ROYAL PURPLE DESIGN SYSTEM                                                 */
@@ -146,12 +140,12 @@ function TealBoxPattern() {
         </pattern>
       </defs>
 
-      <rect width="100%" height="100%" fill="#0B4F63" />
+      <rect width="100%" height="100%" fill="#FF8A3D" />
       <rect
         width="100%"
         height="100%"
         fill="url(#shuri-boxes)"
-        style={{ stroke: '#2FB8CC', strokeOpacity: 0.5, strokeWidth: 1.1 }}
+        style={{ stroke: '#FFA86B', strokeOpacity: 0.5, strokeWidth: 1.1 }}
       />
     </svg>
   );
@@ -185,7 +179,7 @@ const fixes = [
     icon: Video,
     title: 'Shopping made real',
     description:
-      'See products in action through live and short videos, so you know what you are buying before you pay.',
+      'See products in action through product videos and demos, so you know what you are buying before you pay.',
     card: 'bg-[#6D28D9] text-white',
     iconBox: 'bg-white text-black',
   },
@@ -479,7 +473,7 @@ export default function AboutPage() {
   return (
     <main
       ref={rootRef}
-      className={`${body.className} min-h-screen overflow-x-clip bg-white text-black`}
+      className={`min-h-screen overflow-x-clip bg-white text-black`}
     >
       <style>{`
         @keyframes k-rise {
@@ -551,7 +545,7 @@ export default function AboutPage() {
               className="w-full text-left text-black"
               style={{
                 fontFamily:
-                  '"Lufga", "Inter", "Segoe UI", Roboto, Arial, sans-serif',
+                  'var(--font-jakarta), sans-serif',
                 fontSize: 'clamp(2.5rem, 7vw, 5rem)',
                 fontWeight: 900,
                 lineHeight: 0.94,
@@ -749,7 +743,7 @@ export default function AboutPage() {
       </section>
 
       {/* ================= FIXING HOW THE WORLD SHOPS ================= */}
-      <section className="relative isolate overflow-hidden bg-[#0B4F63] py-20 text-white sm:py-28">
+      <section className="relative isolate overflow-hidden bg-[#FF8A3D] py-20 text-white sm:py-28">
         <TealBoxPattern />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">

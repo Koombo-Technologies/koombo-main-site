@@ -11,9 +11,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/seller/signup', destination: '/seller/setup', permanent: false },
+      { source: '/connector/signin', destination: '/lister/connectors/signin', permanent: false },
+      { source: '/connector/signup', destination: '/about/connectors/signup', permanent: false },
+      { source: '/connectors/signin', destination: '/lister/connectors/signin', permanent: false },
+      { source: '/connectors/signup', destination: '/about/connectors/signup', permanent: false },
       { source: '/lister/connectors/dashboard', destination: '/about/connectors/dashboard', permanent: true },
       { source: '/lister/connectors/signup', destination: '/about/connectors/signup', permanent: true },
-      { source: '/lister/connectors/signin', destination: '/about/connectors/signin', permanent: true },
       { source: '/lister/connectors', destination: '/about/connectors', permanent: true },
       { source: '/lister/setup', destination: '/seller/setup', permanent: true },
       { source: '/lister/create-listing', destination: '/seller/setup', permanent: true },

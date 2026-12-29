@@ -1,16 +1,16 @@
 'use client';
 
 /**
- * Koombo live shopping hero. Save as a page, e.g. app/live/page.tsx.
+ * Koombo video shopping hero.
  * Assets (put in /public, file names are case-sensitive):
- *   /live-phone.jpg  photo shown inside the phone (a live-selling still)
+ *   /live-phone.jpg  product video shown inside the phone
  *   /live-hero.jpg   tall product photo bleeding off the right edge
  *   /koombo-qr.png   QR code to open Koombo (a placeholder shows until it exists)
  * Any missing photo falls back to /44.jpg so the page never breaks, including after a refresh.
  */
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ShoppingBag, Heart, MessageCircle, Share2, Radio } from 'lucide-react';
+import { ChevronDown, ShoppingBag, Heart, MessageCircle, Share2 } from 'lucide-react';
 import SiteHeader from '../components/SiteHeader';
 
 const BANNER = '#D4C1F6'; // light royal purple
@@ -20,9 +20,9 @@ const INK = '#1E1033';
 const FALLBACK_IMG = '/44.jpg';
 
 const STEPS = [
-	{ n: '01', t: 'Shop from live feed videos', d: 'Scroll a live feed of real products from real sellers, shown on video.' },
+	{ n: '01', t: 'Shop through product videos', d: 'Browse videos of real products from real sellers.' },
 	{ n: '02', t: 'Chat with sellers', d: 'Ask questions and see items up close before you buy.' },
-	{ n: '03', t: 'Buy in one tap', d: 'Tap Buy Now and your order is on its way.' },
+	{ n: '03', t: 'Order with confidence', d: 'Ask questions, review the details, and place your order.' },
 ];
 
 const SIDE_ITEMS = [
@@ -85,7 +85,7 @@ function QrPlaceholder() {
 	);
 }
 
-export default function KoomboLiveHero() {
+export default function KoomboVideoHero() {
 	const [qrFailed, setQrFailed] = useState(false);
 
 	return (
@@ -96,12 +96,10 @@ export default function KoomboLiveHero() {
 					.kl { font-family: "Ubuntu", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 					@keyframes kl-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 					@keyframes kl-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-					@keyframes kl-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 					.kl-rise { opacity: 0; animation: kl-rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
 					.kl-float { animation: kl-float 6s ease-in-out infinite; }
-					.kl-live { animation: kl-pulse 1.4s ease-in-out infinite; }
 					@media (prefers-reduced-motion: reduce) {
-						.kl-rise, .kl-float, .kl-live { animation: none !important; opacity: 1 !important; transform: none !important; }
+						.kl-rise, .kl-float { animation: none !important; opacity: 1 !important; transform: none !important; }
 					}
 				`}</style>
 
@@ -119,7 +117,7 @@ export default function KoomboLiveHero() {
 							{/* left app screen (peeks out behind the phone) */}
 							<div className="absolute left-0 top-[112px] h-[270px] w-[120px] overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_18px_36px_-16px_rgba(53,16,111,.5)]">
 								<div className="flex gap-2 text-[9px] font-semibold leading-none">
-									<span>Live</span>
+									<span>Videos</span>
 									<span className="text-black/35">Drops</span>
 								</div>
 								<p className="mt-3 text-[10px] font-bold leading-none">Today’s Drop</p>
@@ -142,7 +140,7 @@ export default function KoomboLiveHero() {
 											<div className="h-11 w-full rounded-lg" style={{ backgroundColor: it.tint }} />
 											<p className="mt-1.5 truncate text-[9px] font-bold leading-none">{it.name}</p>
 											<p className="mt-1 text-[9px] font-bold leading-none text-black/60">{it.price}</p>
-											<span className="mt-1.5 block w-fit rounded-full bg-black px-2 py-1 text-[8px] font-bold leading-none text-white">Buy Now</span>
+																			<span className="mt-1.5 block w-fit rounded-full bg-black px-2 py-1 text-[8px] font-bold leading-none text-white">View item</span>
 										</div>
 									))}
 								</div>
@@ -156,7 +154,7 @@ export default function KoomboLiveHero() {
 								<SafeImg
 									src="/live-phone.jpg"
 									fallback={FALLBACK_IMG}
-									alt="Seller showing a product live on Koombo"
+										alt="Seller presenting a product in a Koombo video"
 									className="absolute inset-0 h-full w-full object-cover"
 								/>
 								<div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
@@ -168,7 +166,7 @@ export default function KoomboLiveHero() {
 										<span className="truncate">KenteQueen</span>
 									</span>
 									<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-600 px-2 py-1 text-[10px] font-bold leading-none">
-										<Radio size={10} className="kl-live" /> 3.3k
+										3.3k views
 									</span>
 								</div>
 
@@ -181,13 +179,13 @@ export default function KoomboLiveHero() {
 									))}
 								</div>
 
-								{/* bottom: product tag + chat bar + buy */}
+									{/* bottom: product tag, chat bar, and item details */}
 								<div className="absolute inset-x-0 bottom-0 space-y-2 p-3">
 									<p className="w-fit rounded-full bg-white px-3 py-1.5 text-[10px] font-bold leading-none text-black">Kente tote · GH₵ 120</p>
 									<div className="flex items-center gap-2">
 										<span className="flex h-9 min-w-0 flex-1 items-center rounded-full bg-black/50 px-3 text-[11px] leading-none text-white/80 backdrop-blur">Say something…</span>
 										<span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[11px] font-bold leading-none text-white" style={{ backgroundColor: ROYAL }}>
-											<ShoppingBag size={12} /> Buy
+											<ShoppingBag size={12} /> View item
 										</span>
 									</div>
 								</div>
@@ -198,7 +196,7 @@ export default function KoomboLiveHero() {
 					{/* TEXT + DOWNLOAD BLOCK */}
 					<div className="relative z-10 order-1 w-full max-w-xl text-center lg:order-2 lg:max-w-none lg:flex-1 lg:pl-14 lg:text-left">
 						<h1 className="kl-rise mx-auto max-w-[30rem] text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:mx-0 lg:text-5xl xl:text-[3.4rem]" style={{ animationDelay: '.05s' }}>
-							The Live Shopping Marketplace
+											The Video Shopping App
 						</h1>
 						<p className="kl-rise mx-auto mt-4 max-w-md text-base leading-7 sm:text-lg lg:mx-0" style={{ animationDelay: '.15s' }}>
 							Shop, sell, and connect around the things you love.
@@ -221,32 +219,18 @@ export default function KoomboLiveHero() {
 									)}
 								</div>
 								<div className="flex flex-col gap-3">
-									<Link
-										href="/shop"
-										className="inline-flex h-12 min-w-[11rem] items-center justify-center rounded-full px-7 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 active:scale-[.98]"
-										style={{ backgroundColor: ROYAL, boxShadow: '0 12px 28px -12px rgba(84,32,168,.7)' }}
-									>
-										Start shopping
-									</Link>
-									<Link
-										href="/seller/setup"
-										className="inline-flex h-12 min-w-[11rem] items-center justify-center rounded-full border-2 border-black px-7 text-base font-bold transition duration-300 hover:-translate-y-0.5 hover:bg-black hover:text-white active:scale-[.98]"
-									>
-										Start selling
-									</Link>
+													<Link
+														href="/seller/setup"
+														className="inline-flex h-12 min-w-[11rem] items-center justify-center rounded-full border-2 border-black px-7 text-base font-bold transition duration-300 hover:-translate-y-0.5 hover:bg-black hover:text-white active:scale-[.98]"
+													>
+														Start selling
+													</Link>
 								</div>
 							</div>
 						</div>
 
 						{/* Mobile and tablet: buttons only */}
 						<div className="kl-rise mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:hidden" style={{ animationDelay: '.25s' }}>
-							<Link
-								href="/shop"
-								className="inline-flex h-12 items-center justify-center rounded-full px-7 text-base font-bold text-white transition active:scale-[.98] sm:min-w-[11rem]"
-								style={{ backgroundColor: ROYAL, boxShadow: '0 12px 28px -12px rgba(84,32,168,.7)' }}
-							>
-								Start shopping
-							</Link>
 							<Link
 								href="/seller/setup"
 								className="inline-flex h-12 items-center justify-center rounded-full border-2 border-black px-7 text-base font-bold transition active:scale-[.98] sm:min-w-[11rem]"

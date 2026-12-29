@@ -1,53 +1,49 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: 'Lufga';
-  src: local('Lufga'), local('Lufga-Regular'), local('Lufga Regular');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lufga';
-  src: local('Lufga Medium'), local('Lufga-Medium');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lufga';
-  src: local('Lufga SemiBold'), local('Lufga-SemiBold');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lufga';
-  src: local('Lufga Bold'), local('Lufga-Bold');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-
 @theme {
-  --font-display: 'General Sans', 'DM Sans', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-jakarta), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --color-indigo-50: #faf5ff;
+  --color-indigo-100: #f3e8ff;
+  --color-indigo-200: #e9d5ff;
+  --color-indigo-300: #d8b4fe;
+  --color-indigo-400: #c084fc;
+  --color-indigo-500: #a855f7;
+  --color-indigo-600: #9333ea;
+  --color-indigo-700: #7e22ce;
+  --color-indigo-800: #6b21a8;
+  --color-indigo-900: #581c87;
+  --color-indigo-950: #3b0764;
+  --color-purple-50: #faf5ff;
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: #e9d5ff;
+  --color-purple-300: #d8b4fe;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+  --color-purple-700: #7e22ce;
+  --color-purple-800: #6b21a8;
+  --color-purple-900: #581c87;
+  --color-purple-950: #3b0764;
+  --color-violet-50: #faf5ff;
+  --color-violet-100: #f3e8ff;
+  --color-violet-200: #e9d5ff;
+  --color-violet-300: #d8b4fe;
+  --color-violet-400: #c084fc;
+  --color-violet-500: #a855f7;
+  --color-violet-600: #9333ea;
+  --color-violet-700: #7e22ce;
+  --color-violet-800: #6b21a8;
+  --color-violet-900: #581c87;
+  --color-violet-950: #3b0764;
+  --color-koombo-orange: #ff8a3d;
 }
 
 :root {
-  --font-heading: 'General Sans', 'DM Sans', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-}
-
-html,
-body,
-body * {
-  font-family: var(--font-body) !important;
+  --font-heading: var(--font-jakarta), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --font-featured: var(--font-jakarta), sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading) !important; font-weight: 600; }
@@ -65,6 +61,7 @@ html {
 body {
   color: #222222;
   background: #f5f5f3;
+  font-family: var(--font-jakarta), sans-serif;
   font-size: 17px;
   font-weight: 400;
   line-height: 1.55;
@@ -160,9 +157,47 @@ h4 {
 }
 
 :root {
-  --primary-color: #5b21b6;
-  --primary-color-dark: #3b1675;
-  --primary-color-soft: #f3efff;
+  --primary-color: #6b21a8;
+  --primary-color-dark: #4c1d95;
+  --primary-color-soft: #faf5ff;
+  --brand-indigo: #6b21a8;
+  --brand-indigo-deep: #4c1d95;
+  --brand-indigo-dark: #3b0764;
+  --brand-indigo-hover: #581c87;
+  --brand-indigo-light: #faf5ff;
+  --brand-orange: #ff8a3d;
+  --brand-charcoal: #18181b;
+  --brand-grey: #f8fafc;
+}
+
+/* Legacy arbitrary-color utilities remain compatible during the palette migration. */
+[class*="bg-[#5B21B6]"], [class*="bg-[#5420A8]"], [class*="bg-[#6D28D9]"],
+[class*="bg-[#4C1D95]"], [class*="bg-[#35106F]"], [class*="bg-[#7B3FE0]"],
+[class*="bg-[#8B5CF6]"], [class*="bg-[#7C3AED]"], [class*="bg-[#6B21A8]"] {
+  background-color: var(--brand-indigo) !important;
+}
+[class*="text-[#5B21B6]"], [class*="text-[#5420A8]"], [class*="text-[#6D28D9]"],
+[class*="text-[#4C1D95]"], [class*="text-[#35106F]"], [class*="text-[#7B3FE0]"],
+[class*="text-[#8B5CF6]"], [class*="text-[#7C3AED]"], [class*="text-[#6B21A8]"] {
+  color: var(--brand-indigo) !important;
+}
+[class*="border-[#5B21B6]"], [class*="border-[#5420A8]"], [class*="border-[#6D28D9]"],
+[class*="border-[#4C1D95]"], [class*="border-[#35106F]"], [class*="focus:border-[#5B21B6]"],
+[class*="focus:border-[#4C1D95]"] {
+  border-color: var(--brand-indigo) !important;
+}
+[class*="ring-[#5420A8]"], [class*="ring-[#5B21B6]"], [class*="focus:ring-[#5B21B6]"],
+[class*="focus:ring-[#5420A8]"] {
+  --tw-ring-color: color-mix(in srgb, var(--brand-indigo) 24%, transparent) !important;
+}
+[class*="from-[#5B21B6]"], [class*="from-[#8B5CF6]"], [class*="from-[#7B3FE0]"] {
+  --tw-gradient-from: var(--brand-indigo) var(--tw-gradient-from-position) !important;
+}
+[class*="via-[#6D28D9]"], [class*="via-[#5420A8]"] {
+  --tw-gradient-via: var(--brand-indigo) var(--tw-gradient-via-position) !important;
+}
+[class*="to-[#4C1D95]"], [class*="to-[#35106F]"], [class*="to-[#24133F]"], [class*="to-[#8B5CF6]"] {
+  --tw-gradient-to: var(--brand-indigo-dark) var(--tw-gradient-to-position) !important;
 }
 
 [data-scroll-reveal],

@@ -108,7 +108,7 @@ const CONTENT: Record<'sell' | 'shop', { title: ReactNode; sub: string; cta: str
     sub: 'Discover amazing products, connect with businesses, and shop directly from the people you love.',
     cta: 'Explore Koombo',
     CtaIcon: Bag,
-    feats: [{ I: Shield, t: 'Shop safely', d: 'Buyer protection' }, { I: Tv, t: 'Discover', d: 'Videos and live shops' }, { I: Bag, t: 'Shop easily', d: 'Convenient checkout' }],
+    feats: [{ I: Shield, t: 'Shop safely', d: 'Buyer protection' }, { I: Tv, t: 'Discover', d: 'Product videos and demos' }, { I: Bag, t: 'Shop easily', d: 'Convenient checkout' }],
   },
 };
 
@@ -228,8 +228,8 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
       <style>{`
         html { scroll-behavior: smooth; scroll-padding-top: 120px; }
         .koombo-nav-link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; color: #101820; transition: color .25s ease; }
-        .koombo-nav-link::after { position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; border-radius: 2px; background: #6D28D9; content: ''; transition: width .3s ease; }
-        .koombo-nav-link:hover, .koombo-nav-link.active { color: #6D28D9; }
+        .koombo-nav-link::after { position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; border-radius: 2px; background: #6B21A8; content: ''; transition: width .3s ease; }
+        .koombo-nav-link:hover, .koombo-nav-link.active { color: #101820; }
         .koombo-nav-link:hover::after, .koombo-nav-link.active::after { width: 100%; }
         .koombo-cta { transition: transform .25s ease, background-color .25s ease; }
         .koombo-cta:hover { transform: translateY(-2px); }
@@ -261,7 +261,7 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
               </nav>
             </div>
             <div className="hidden shrink-0 items-center gap-5 lg:flex xl:gap-7">
-              <Link href={SELLER_SIGNUP_ROUTE} className="inline-flex items-center gap-2 text-sm font-semibold text-[#101820] transition-colors hover:text-[#6D28D9] xl:text-base"><Store size={20} /> Become a Vendor</Link>
+              <Link href={SELLER_SIGNUP_ROUTE} className="inline-flex items-center gap-2 text-sm font-semibold text-[#101820] transition-colors xl:text-base"><Store size={20} /> Become a Vendor</Link>
               <Link href="/watch-demo" className="koombo-cta inline-flex items-center gap-2 rounded-xl bg-[#4C1D95] px-4 py-3 text-sm font-bold text-white hover:bg-[#5B21B6] xl:px-5 xl:text-base">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#4C1D95]"><Play /></span> Watch a Demo
               </Link>

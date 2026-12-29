@@ -5,7 +5,6 @@ import Faq from './components/Faq'
 import Banner from './components/Banner'
 import FeaturedSection from './components/FeaturedSection'
 import KoomboRider from './components/KoomboRider'
-import KoomboConnector from './components/KoomboConnector'
 import Display from './components/Display'
 import Footer from './components/Footer'
 import { defaultDescription, siteName, siteUrl } from '../lib/site'
@@ -36,7 +35,6 @@ export default function Home() {
       <Banner />
       <Add />
       <KoomboRider />
-      <KoomboConnector />
       <Faq />
       <Display />
       <Footer />

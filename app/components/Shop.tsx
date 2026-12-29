@@ -19,12 +19,12 @@ export default function SocialCommerceLandingPage() {
                 Discover real products from real people.
               </h2>
               <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-lg">
-                Step away from the endless scroll. Connect directly with local vendors, watch live product demos, and shop with confidence in a community built on trust, transparency, and authentic connections.
+                Step away from the endless scroll. Connect directly with local vendors, watch product videos and demos, and shop with confidence in a community built on trust, transparency, and authentic connections.
               </p>
             </div>
 
             <button className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-gray-900 rounded-full hover:bg-gray-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-              Explore live shops
+              Explore product videos
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>

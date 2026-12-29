@@ -6,7 +6,7 @@ const faqs = [
   {
     question: "What is Koombo?",
     answer:
-      "Koombo is a social commerce platform that connects local vendors with customers through live shopping experiences. Discover authentic products, follow your favorite sellers, and shop in real-time — all in one app.",
+      "Koombo is a video shopping app that connects local vendors with customers through product videos and demos. Discover authentic products, follow your favorite sellers, and shop in one app.",
   },
   {
     question: "What locations do we currently deliver to?",

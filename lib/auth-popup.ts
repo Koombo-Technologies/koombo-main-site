@@ -1,5 +1,7 @@
-export const AUTH_POPUP_SEEN_KEY = 'koombo_auth_popup_seen';
+// Bump the key to show the restored first-visit signup prompt once to existing visitors.
+export const AUTH_POPUP_SEEN_KEY = 'koombo_auth_popup_seen_v2';
 export const AUTH_COMPLETED_KEY = 'koombo_auth_completed';
+const AUTH_POPUP_ACTIVE_SESSION_KEY = 'koombo_auth_popup_active';
 export const OPEN_AUTH_EVENT = 'koombo:open-auth';
 
 export type AuthPopupMode = 'signin' | 'signup';
@@ -8,6 +10,29 @@ export function markAuthPopupSeen() {
   try {
     localStorage.setItem(AUTH_POPUP_SEEN_KEY, '1');
   } catch {}
+}
+
+export function hasSeenAuthPopup() {
+  try {
+    return localStorage.getItem(AUTH_POPUP_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setAuthPopupActive(active: boolean) {
+  try {
+    if (active) sessionStorage.setItem(AUTH_POPUP_ACTIVE_SESSION_KEY, '1');
+    else sessionStorage.removeItem(AUTH_POPUP_ACTIVE_SESSION_KEY);
+  } catch {}
+}
+
+export function isAuthPopupActive() {
+  try {
+    return sessionStorage.getItem(AUTH_POPUP_ACTIVE_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 export function markAuthCompleted() {

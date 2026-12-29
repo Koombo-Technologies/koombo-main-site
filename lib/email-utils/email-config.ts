@@ -1,5 +1,5 @@
 export const BRAND_NAME = 'Koombo';
-export const BRAND_PRIMARY = '#6D28D9';
+export const BRAND_PRIMARY = '#6B21A8';
 export const BRAND_SECONDARY = '#101820';
 export const BRAND_ACCENT = '#F59E0B';
 

@@ -49,7 +49,7 @@ function PhoneMock() {
           <div className="relative h-44 bg-gradient-to-br from-[#EFE6D8] to-[#D6C3AC]">
             {ok && <img src="/second.webp" alt="" onError={() => setOk(false)} className="absolute inset-0 h-full w-full object-cover" />}
             <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-[#E8403E] px-2 py-0.5 text-[9px] font-extrabold text-white">
-              <span className="aa-blink h-1.5 w-1.5 rounded-full bg-white" />LIVE
+              <span className="aa-blink h-1.5 w-1.5 rounded-full bg-white" />VIDEO
             </span>
             <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white/90 text-[#E8403E]">
               <Heart className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export default function AppDownloadSection({ appStoreUrl = "#", playStoreUrl = "
           
           <Reveal delay={240}>
             <p className="mx-auto mt-5 max-w-md text-[16px] leading-relaxed text-white/80 sm:text-lg lg:mx-0">
-              Ghana's social marketplace in your pocket. Watch vendors go live, follow your favourites, and buy straight from the video.
+              Ghana's video shopping app in your pocket. Watch vendor videos, follow your favourites, and buy straight from the video.
             </p>
           </Reveal>
 

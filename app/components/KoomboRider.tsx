@@ -1,140 +1,159 @@
 'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const TINT = "#F3EFFF";
-const ACCENT = "#5B21B6";
+const SCREENS = [
+  {
+    title: "Connector dashboard",
+    heading: "Your commission",
+    bars: [30, 45, 40, 65, 80, 100],
+    cards: [
+      ["New referral", "A seller joined through your link."],
+      ["Commission earned", "Your buyer made a purchase."],
+    ],
+    action: "Invite a seller or buyer",
+  },
+  {
+    title: "Seller dashboard",
+    heading: "Today’s sales",
+    bars: [35, 55, 45, 75, 60, 100],
+    cards: [
+      ["New order", "A buyer just ordered your item."],
+      ["Listing is live", "AI helped you write the details."],
+    ],
+    action: "List with AI",
+  },
+];
 
-function RiderPhoto() {
-  const [ok, setOk] = useState(true);
+function Phone() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setActive((i) => (i + 1) % SCREENS.length), 3500);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <div
-      className="ks-photo relative h-[280px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:left-0 lg:top-0 lg:h-full lg:w-[42%]
-                 [clip-path:polygon(0_0,100%_0,100%_92%,0_100%)]
-                 lg:[clip-path:polygon(0_0,92%_0,100%_100%,0_100%)]"
-      style={{ backgroundColor: ACCENT }}
+      className="ks-phone w-full max-w-[330px] overflow-hidden rounded-[48px] border-[8px] border-[#12001F] bg-white py-4 text-[#24133F] shadow-2xl shadow-black/40"
+      role="img"
+      aria-label="Koombo connector and seller dashboards on a phone"
     >
-      {ok ? (
-        <img
-          src="/koombo.jpeg"
-          alt="Koombo delivery partner with packages"
-          onError={() => setOk(false)}
-          className="absolute inset-0 h-full w-full select-none object-cover object-center"
-          draggable={false}
-        />
-      ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#F5D0FE] via-[#C4B5FD] to-[#4C1D95]" />
-      )}
+      <div className="mx-auto h-5 w-24 rounded-full bg-[#12001F]" />
+
+      <div className="mt-4 flex items-center gap-2 px-4">
+        <img src="/logo.png" alt="" className="h-8 w-8 object-contain" />
+        <span className="text-base font-black">Koombo</span>
+      </div>
+
+      <div className="ks-track mt-4 flex" style={{ transform: `translateX(-${active * 100}%)` }}>
+        {SCREENS.map((screen) => (
+          <div key={screen.title} className="w-full shrink-0 px-4">
+            <div className="rounded-2xl bg-[#5B21B6] p-4 text-white">
+              <p className="text-xs">{screen.title}</p>
+              <p className="mt-1 text-xl font-black">{screen.heading}</p>
+              <div className="mt-3 flex h-16 items-end gap-2">
+                {screen.bars.map((h, i) => (
+                  <span key={i} className="flex-1 rounded-t bg-[#D9A0FF]" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </div>
+
+            {screen.cards.map(([name, text]) => (
+              <div key={name} className="mt-3 rounded-2xl bg-[#F3EFFF] p-3">
+                <p className="text-sm font-bold">{name}</p>
+                <p className="text-xs">{text}</p>
+              </div>
+            ))}
+
+            <div className="mt-4 rounded-full bg-[#FF3B00] py-3 text-center text-sm font-bold text-white">
+              {screen.action}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 flex justify-center gap-2">
+        {SCREENS.map((screen, i) => (
+          <span
+            key={screen.title}
+            className={`h-2 rounded-full transition-all ${i === active ? "w-6 bg-[#5B21B6]" : "w-2 bg-[#5B21B6]/25"}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }
 
 export default function KoomboRiderSignup({
-  onBack,
+  onOpenWebApp,
   onRegisterClick,
 }: {
   onBack?: () => void;
+  onOpenWebApp?: () => void;
   onRegisterClick?: () => void;
 }) {
+  const go = (handler: (() => void) | undefined, url: string) => () => {
+    if (handler) handler();
+    else window.location.href = url;
+  };
+
+  const button =
+    "inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full px-8 text-lg font-bold " +
+    "transition hover:-translate-y-0.5 active:scale-[.98] focus-visible:outline focus-visible:outline-2 " +
+    "focus-visible:outline-offset-4 focus-visible:outline-[#D9A0FF]";
+
   return (
-    <section
-      id="rider"
-      className="relative min-h-screen w-full overflow-hidden bg-white text-[#24133F] antialiased"
-      style={{
-        fontFamily: '"Lufga", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-        textRendering: "optimizeLegibility",
-        WebkitFontSmoothing: "antialiased",
-        MozOsxFontSmoothing: "grayscale",
-      }}
-    >
+    <section id="rider" className="ks-root w-full bg-[#1E0038] px-4 py-2.5 antialiased sm:px-8">
       <style>{`
-        @keyframes ks-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-        @keyframes ks-in-l{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
-        @keyframes ks-in-t{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
-
-        .ks-a{animation:ks-up .8s cubic-bezier(.16,1,.3,1) both}
-        .ks-photo{animation:ks-in-t 1s cubic-bezier(.16,1,.3,1) .1s both}
-        @media(min-width:1024px){.ks-photo{animation-name:ks-in-l}}
-        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
-
-        .ks-h1{
-          font-size:clamp(28px, 6.5vw, 44px);
-          font-weight:800;
-          line-height:1.15;
-          letter-spacing:-0.02em;
-        }
-        @media(min-width:1024px){
-          .ks-h1{font-size:clamp(30px, 3.5vw, 48px);line-height:1.2;letter-spacing:-0.015em}
-        }
-        .ks-h1 span{
-          display:block;
-          font-size:1em;
-          font-weight:inherit;
-          letter-spacing:inherit;
-          line-height:inherit;
-        }
-        .ks-h1-purple{color:${ACCENT}}
-        .ks-h1-dark{color:#1A0B33}
+        @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;900&display=swap');
+        .ks-root{font-family:'Schibsted Grotesk','Segoe UI',Arial,sans-serif}
+        .ks-title{font-size:clamp(32px,3.9vw,49px);font-weight:900;line-height:1;letter-spacing:-0.04em;text-transform:uppercase}
+        @keyframes ks-float{50%{transform:translateY(-12px)}}
+        .ks-phone{animation:ks-float 5s ease-in-out infinite}
+        .ks-track{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+        @media(prefers-reduced-motion:reduce){.ks-phone{animation:none}.ks-track{transition:none}}
       `}</style>
 
-      <div className="mx-auto max-w-[1700px] px-4 py-6 sm:px-6 lg:px-8">
-        {/* ONE CARD holding both the photo and the text (same design as the seller page) */}
-        <section
-          className="relative overflow-hidden rounded-[32px] lg:min-h-[760px]"
-          style={{ backgroundColor: TINT }}
-        >
-          {/* LEFT: SLANTED PHOTO (top on mobile) */}
-          <RiderPhoto />
+      <div className="mx-auto grid max-w-[1170px] items-center gap-10 rounded-[32px] bg-[#2D1048] px-6 py-12 sm:px-12 lg:py-16 lg:min-h-[448px] lg:grid-cols-[1.6fr_1fr]">
+        <div>
+          <h2 className="ks-title text-[#FFE2BD]">
+            Ready to <span className="text-[#D9A0FF]">sell and earn</span>
+            <br /> the social way?
+          </h2>
 
-          {/* RIGHT: TEXT. Starts at 40% so it sits right next to the slanted edge */}
-          <div className="relative z-10 flex flex-col justify-center px-6 pb-10 pt-8 sm:px-10 lg:ml-[40%] lg:min-h-[760px] lg:w-[60%] lg:py-16 lg:pl-12 lg:pr-[4vw]">
-            <h2 className="ks-a ks-h1" style={{ animationDelay: ".15s" }}>
-              <span className="ks-h1-purple">Deliver for thousands of</span>
-              <span className="ks-h1-dark">local vendors and shoppers</span>
-            </h2>
-
-            <div className="ks-a mt-4 w-full max-w-[640px] lg:mt-6" style={{ animationDelay: ".3s" }}>
-              <p
-                className="mb-6 font-normal text-[#24133F]/80"
-                style={{
-                  fontSize: "clamp(15px, 1.4vw, 18px)",
-                  lineHeight: 1.65,
-                }}
-              >
-                Grow your earnings with Koombo. Partner with local vendors, deliver packages safely, and get paid for every
-                successful drop-off you make.
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  if (onRegisterClick) {
-                    onRegisterClick();
-                    return;
-                  }
-                  window.location.href = "/rider";
-                }}
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#5B21B6] text-center font-semibold text-white shadow-md shadow-[#5B21B6]/25 transition hover:-translate-y-0.5 hover:bg-[#4C1D95] active:scale-[.98] sm:w-auto"
-                style={{
-                  minHeight: "clamp(48px, 3.6vw, 54px)",
-                  padding: "8px clamp(24px, 2.4vw, 32px)",
-                  fontSize: "clamp(15px, 1.3vw, 16px)",
-                  letterSpacing: "-0.005em",
-                }}
-              >
-                Register as a delivery partner
-              </button>
-
-              <p
-                className="mt-4 font-medium text-[#24133F]/60"
-                style={{ fontSize: "clamp(13px, 1.2vw, 15px)" }}
-              >
-                Flexible hours. Weekly payouts. Start earning today.
-              </p>
-            </div>
+          <div className="mt-9 max-w-[620px] space-y-3 text-lg leading-normal text-[#FFE2BD] sm:text-xl">
+            <p>
+              <strong className="text-[#D9A0FF]">Connector web app:</strong> bring sellers or buyers to Koombo and earn
+              commission.
+            </p>
+            <p>
+              <strong className="text-[#D9A0FF]">Seller web app:</strong> list easily with AI, manage it all from your
+              dashboard and get real-time notifications.
+            </p>
           </div>
-        </section>
+
+          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:gap-5">
+            <button type="button" onClick={go(onOpenWebApp, "/connector")} className={`${button} bg-[#FF3B00] text-white`}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+              </svg>
+              Connector web app
+            </button>
+
+            <button type="button" onClick={go(onRegisterClick, "/seller")} className={`${button} bg-white text-[#D93200]`}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-5h4v5" />
+              </svg>
+              Seller web app
+            </button>
+          </div>
+        </div>
+
+        <div className="flex justify-center">
+          <Phone />
+        </div>
       </div>
     </section>
   );

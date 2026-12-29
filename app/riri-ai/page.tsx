@@ -18,6 +18,7 @@ import {
   Video,
   X,
 } from 'lucide-react';
+import { getSellerAppUrl } from '../../lib/seller-app-url';
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE ||
@@ -71,7 +72,7 @@ function ShuriHeader({ seller }: { seller: Seller | null }) {
   const header = (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-violet-100 bg-[#F8F7FB]/95 pt-[env(safe-area-inset-top)] text-[#211536] backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-3 sm:h-16 sm:px-6">
-        <Link href={seller ? `/sellers/${encodeURIComponent(seller.id)}` : '/lister'} className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-full bg-white px-3 sm:px-4 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:text-violet-700">
+        <Link href={seller ? getSellerAppUrl(`/sellers/${encodeURIComponent(seller.id)}`) : '/lister'} className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 rounded-full bg-white px-3 sm:px-4 text-xs sm:text-sm font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:text-violet-700">
           <ArrowLeft size={14} className="sm:hidden" />
           <ArrowLeft size={16} className="hidden sm:block" />
           <span className="hidden sm:inline">Dashboard</span>
@@ -352,7 +353,7 @@ export default function ShuriListingPage() {
       <div className="mx-auto max-w-3xl px-3 sm:px-4 md:px-6 py-6 sm:py-7 md:py-10">
         <div className="mb-3 flex justify-end">
           <Link
-            href={seller ? `/sellers/${encodeURIComponent(seller.id)}` : '/lister'}
+            href={seller ? getSellerAppUrl(`/sellers/${encodeURIComponent(seller.id)}`) : '/lister'}
             className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:border-violet-200 hover:text-violet-700 sm:text-sm"
           >
             Back to dashboard
@@ -374,7 +375,7 @@ export default function ShuriListingPage() {
             <div className="mx-auto grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-emerald-100 text-emerald-700"><Check size={24} /></div>
             <h2 className="mt-4 text-xl sm:text-2xl font-extrabold">Listing submitted</h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">Your product is queued for review. You can check its status in your seller dashboard.</p>
-            <Link href={seller ? `/sellers/${encodeURIComponent(seller.id)}` : '/lister'} className="mt-6 inline-flex rounded-xl bg-violet-700 px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-white hover:bg-violet-800">{seller ? 'Back to dashboard' : 'Back to lister'}</Link>
+            <Link href={seller ? getSellerAppUrl(`/sellers/${encodeURIComponent(seller.id)}`) : '/lister'} className="mt-6 inline-flex rounded-xl bg-violet-700 px-4 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-white hover:bg-violet-800">{seller ? 'Back to dashboard' : 'Back to lister'}</Link>
           </section>
         ) : (
           <>

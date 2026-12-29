@@ -8,7 +8,7 @@ const animatedPhrases = [
 	{ text: "Shop Cheaper", color: "text-[#FF6B8A]" },
 	{ text: "Shop Smarter", color: "text-[#FFB648]" },
 	{ text: "Shop Local", color: "text-[#008751]" },
-	{ text: "Shop Live", color: "text-[#7C5CFF]" },
+	{ text: "Shop Videos", color: "text-[#7C5CFF]" },
 ];
 
 export default function KoomboHeroArch() {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Outfit } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import ShuriChatButton from './components/ShuriChatButton'
 import ScrollReveal from './components/ScrollReveal'
 import { CookieConsentProvider } from './components/cookies/CookieConsentProvider'
@@ -10,11 +10,11 @@ import SellerFlyerPopup from './components/SellerFlyerPopup'
 import { defaultDescription, defaultKeywords, siteName, siteUrl } from '../lib/site'
 import './globals.css'
 
-const featuredFont = Outfit({
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-featured',
+  variable: '--font-jakarta',
 })
 
 const seoTitle = 'Koombo — AI-Powered Social Commerce'
@@ -181,7 +181,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#5420A8',
+  themeColor: '#6B21A8',
   width: 'device-width',
   initialScale: 1,
 }
@@ -192,7 +192,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={featuredFont.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakartaSans.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

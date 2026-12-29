@@ -4,7 +4,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Home, Info, LogIn, LogOut, Menu, Phone, Store, User, UserPlus, Users, X } from 'lucide-react';
+import {
+  Home,
+  Info,
+  LogIn,
+  LogOut,
+  Menu,
+  Phone,
+  Store,
+  User,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
 import { AUTH_COMPLETED_KEY, openAuthPopup } from '../../lib/auth-popup';
 
 const navLinks = [
@@ -13,6 +25,35 @@ const navLinks = [
   { label: 'Connector', href: '/connectors', icon: Users },
   { label: 'Contact', href: '/contact', icon: Phone },
 ];
+
+function KoomboLogo({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link
+      href="/"
+      onClick={onClick}
+      aria-label="Koombo home"
+      className="flex shrink-0 select-none items-center gap-2"
+    >
+      <img
+        src="/re.png"
+        alt=""
+        aria-hidden="true"
+        className="h-12 w-auto shrink-0 object-contain sm:h-16 lg:h-14 xl:h-16"
+      />
+
+      <span
+        aria-hidden="true"
+        className={`koombo-logo-type whitespace-nowrap text-[46px] leading-none tracking-[-0.065em] text-black sm:text-[64px] lg:text-[62px] xl:text-[70px]`}
+        style={{
+          WebkitTextStroke: '1.5px #000000',
+          paintOrder: 'stroke fill',
+        }}
+      >
+        Koombo
+      </span>
+    </Link>
+  );
+}
 
 export default function SiteHeader({
   ctaLabel = 'Become a Vendor',
@@ -28,22 +69,51 @@ export default function SiteHeader({
   signupHref?: string;
 }) {
   const pathname = usePathname();
+
   const [headerHost, setHeaderHost] = useState<HTMLElement | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const [profile, setProfile] = useState<{ name: string; email: string; avatarUrl: string }>({ name: '', email: '', avatarUrl: '' });
+
+  const [profile, setProfile] = useState<{
+    name: string;
+    email: string;
+    avatarUrl: string;
+  }>({
+    name: '',
+    email: '',
+    avatarUrl: '',
+  });
+
   const profileRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refreshProfile = () => {
     setSignedIn(Boolean(localStorage.getItem('koombo_buyer_token')));
+
     try {
-      const buyer = JSON.parse(localStorage.getItem('koombo_buyer') || '{}');
-      const name = buyer.fullName || buyer.name || buyer.firstName || localStorage.getItem('koombo_buyer_name') || '';
-      const email = buyer.email || localStorage.getItem('koombo_buyer_email') || '';
-      setProfile({ name, email, avatarUrl: buyer.avatarUrl || buyer.photoUrl || '' });
+      const buyer = JSON.parse(
+        localStorage.getItem('koombo_buyer') || '{}'
+      );
+
+      const name =
+        buyer.fullName ||
+        buyer.name ||
+        buyer.firstName ||
+        localStorage.getItem('koombo_buyer_name') ||
+        '';
+
+      const email =
+        buyer.email ||
+        localStorage.getItem('koombo_buyer_email') ||
+        '';
+
+      setProfile({
+        name,
+        email,
+        avatarUrl: buyer.avatarUrl || buyer.photoUrl || '',
+      });
     } catch {
       setProfile({
         name: localStorage.getItem('koombo_buyer_name') || '',
@@ -57,25 +127,29 @@ export default function SiteHeader({
 
   useEffect(() => {
     setHeaderHost(document.body);
+
     refreshProfile();
     setHydrated(true);
+
     window.addEventListener('storage', refreshProfile);
     window.addEventListener('koombo:auth-completed', refreshProfile);
+
     return () => {
       window.removeEventListener('storage', refreshProfile);
       window.removeEventListener('koombo:auth-completed', refreshProfile);
     };
   }, []);
 
-  // Lock body scroll when menu is open
   useEffect(() => {
     if (!isMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsMenuOpen(false);
     };
+
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
@@ -84,35 +158,44 @@ export default function SiteHeader({
     };
   }, [isMenuOpen]);
 
-  // Close profile dropdown on outside click / Escape
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (profileRef.current && !profileRef.current.contains(e.target as Node)) setIsProfileOpen(false);
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(e.target as Node)
+      ) {
+        setIsProfileOpen(false);
+      }
     };
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsProfileOpen(false);
     };
+
     document.addEventListener('mousedown', onClick);
     document.addEventListener('keydown', onKey);
+
     return () => {
       document.removeEventListener('mousedown', onClick);
       document.removeEventListener('keydown', onKey);
     };
   }, []);
 
-  // Close dropdown on route change
   useEffect(() => {
     setIsProfileOpen(false);
   }, [pathname]);
 
-  // Small delay on mouse leave so the dropdown doesn't flicker shut
   const openProfile = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setIsProfileOpen(true);
   };
+
   const scheduleCloseProfile = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setIsProfileOpen(false), 150);
+
+    closeTimer.current = setTimeout(() => {
+      setIsProfileOpen(false);
+    }, 150);
   };
 
   const signOut = () => {
@@ -124,92 +207,112 @@ export default function SiteHeader({
       'koombo_buyer_email',
       AUTH_COMPLETED_KEY,
     ];
+
     buyerAuthKeys.forEach((key) => localStorage.removeItem(key));
+
     setProfile({ name: '', email: '', avatarUrl: '' });
     setIsProfileOpen(false);
     setIsMenuOpen(false);
+
     window.dispatchEvent(new Event('koombo:auth-completed'));
     window.location.assign('/');
   };
 
   const fixedHeader = (
-<div className="fixed inset-x-0 top-0 z-100">
-      {/* MAIN HEADER */}
+    <div className="fixed inset-x-0 top-0 z-100">
       <header className="relative z-100">
-        <div className="w-full rounded-b-2xl border-x-0 sm:border-x border-b border-[#E5E7EB] bg-white/95 backdrop-blur-xl shadow-sm sm:mx-auto sm:max-w-350 sm:rounded-b-2xl">
-          {/* Mobile: h-16 | Desktop: h-18 */}
-          <div className="flex items-center justify-between h-18 sm:h-20 px-4 sm:px-6 lg:px-8">
-            {/* LEFT: Brand logo lockup (icon + Lufga wordmark as ONE logo) */}
-            <Link
-              href="/"
-              className="group flex shrink-0 items-center gap-0.5 sm:gap-1"
-              aria-label="Koombo home"
-            >
-              <img
-                src="/re.png"
-                alt=""
-                aria-hidden="true"
-                className="h-7 w-auto shrink-0 object-contain sm:h-12"
-              />
-              <span className="kb-lufga -ml-0.5 whitespace-nowrap text-[38px] font-black leading-none tracking-[-0.05em] text-[#2B2D31] sm:text-[58px]">
-                Koombo
-              </span>
-            </Link>
+        <div className="w-full rounded-b-2xl border-x-0 border-b border-[#E5E7EB] bg-white/95 shadow-sm backdrop-blur-xl sm:mx-auto sm:max-w-350 sm:rounded-b-2xl sm:border-x">
+          <div className="flex h-20 items-center justify-between px-4 sm:h-24 sm:px-6 lg:px-8">
+            <KoomboLogo />
 
-            {/* CENTER: Desktop Nav Only */}
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8 xl:gap-10">
+            <nav
+              aria-label="Main navigation"
+              className="hidden items-center gap-5 lg:flex xl:gap-9"
+            >
               {navLinks.map(({ label, href, icon: Icon }) => {
-                const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
+                const isActive =
+                  href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(href);
+
                 return (
-                  <Link key={label} href={href} aria-current={isActive ? 'page' : undefined} className={`group relative inline-flex items-center gap-2 text-[15px] font-medium transition-colors ${isActive ? 'text-[#6D28D9]' : 'text-[#101820] hover:text-[#6D28D9]'}`}>
+                  <Link
+                    key={label}
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className="group relative inline-flex items-center gap-2 text-[15px] font-medium text-[#101820] transition-colors"
+                  >
                     <Icon size={18} />
                     {label}
-                    <span className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#6D28D9] transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+
+                    <span
+                      className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-[#6B21A8] transition-all duration-300 ${
+                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
+                    />
                   </Link>
                 );
               })}
             </nav>
 
-            {/* RIGHT: Hamburger (Mobile) + CTAs (Desktop) */}
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsMenuOpen((open) => !open)}
-                className="lg:hidden p-3 -mr-2 rounded-full hover:bg-gray-100 active:scale-95 transition-all"
+                className="-mr-2 rounded-full p-3 transition-all hover:bg-gray-100 active:scale-95 lg:hidden"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
               >
-                <Menu size={24} className="text-[#101820]" strokeWidth={2} />
+                <Menu
+                  size={24}
+                  className="text-[#101820]"
+                  strokeWidth={2}
+                />
               </button>
+
               <button
                 type="button"
                 onClick={() => {
                   refreshProfile();
-                  if (isSignedIn()) setIsMenuOpen(true);
-                  else openAuthPopup('signup');
+
+                  if (isSignedIn()) {
+                    setIsMenuOpen(true);
+                  } else {
+                    openAuthPopup('signup');
+                  }
                 }}
-                className="lg:hidden grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0E8FA8] text-white transition hover:bg-[#0B7287] active:scale-95"
-                aria-label={isSignedIn() ? 'Open account menu' : 'Create account or sign in'}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0E8FA8] text-white transition hover:bg-[#0B7287] active:scale-95 lg:hidden"
+                aria-label={
+                  isSignedIn()
+                    ? 'Open account menu'
+                    : 'Create account or sign in'
+                }
               >
                 {profile.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={profile.avatarUrl} alt="" className="h-full w-full rounded-full object-cover" />
+                  <img
+                    src={profile.avatarUrl}
+                    alt=""
+                    className="h-full w-full rounded-full object-cover"
+                  />
                 ) : profile.name ? (
-                  <span className="text-sm font-bold">{profile.name.trim().charAt(0).toUpperCase()}</span>
+                  <span className="text-sm font-bold">
+                    {profile.name.trim().charAt(0).toUpperCase()}
+                  </span>
                 ) : (
                   <User size={20} fill="currentColor" strokeWidth={0} />
                 )}
               </button>
 
-              {/* Desktop CTAs */}
-              <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-                <Link href="/seller" className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#101820] transition-colors hover:text-[#6D28D9]">
+              <div className="hidden items-center gap-4 lg:flex xl:gap-6">
+                <Link
+                  href="/seller"
+                  className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#101820] transition-colors"
+                >
                   <Store size={18} />
                   {ctaLabel}
                 </Link>
 
-                {/* PROFILE PILL (Airbnb style) with hover dropdown */}
                 <div
                   ref={profileRef}
                   className="relative"
@@ -224,26 +327,38 @@ export default function SiteHeader({
                     }}
                     aria-haspopup="menu"
                     aria-expanded={isProfileOpen}
-                    aria-label={isSignedIn() ? 'Account menu' : 'Create account'}
+                    aria-label={
+                      isSignedIn() ? 'Account menu' : 'Create account'
+                    }
                     className={`flex items-center gap-3 rounded-full border bg-white py-1.5 pl-3.5 pr-1.5 transition-shadow hover:shadow-md ${
-                      isProfileOpen ? 'border-[#D1D5DB] shadow-md' : 'border-[#DDDDDD]'
+                      isProfileOpen
+                        ? 'border-[#D1D5DB] shadow-md'
+                        : 'border-[#DDDDDD]'
                     }`}
                   >
-                    <Menu size={18} className="text-[#101820]" strokeWidth={2.2} />
-                    {/* profile icon (teal blue) */}
+                    <Menu
+                      size={18}
+                      className="text-[#101820]"
+                      strokeWidth={2.2}
+                    />
+
                     <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#0E8FA8] text-white">
                       {profile.avatarUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
+                        <img
+                          src={profile.avatarUrl}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
                       ) : profile.name ? (
-                        <span className="text-xs font-bold leading-none">{profile.name.trim().charAt(0).toUpperCase()}</span>
+                        <span className="text-xs font-bold leading-none">
+                          {profile.name.trim().charAt(0).toUpperCase()}
+                        </span>
                       ) : (
                         <User size={18} fill="currentColor" strokeWidth={0} />
                       )}
                     </span>
                   </button>
 
-                  {/* Signed-in profile details appear on hover or click. */}
                   <div
                     role="menu"
                     aria-label="Account"
@@ -257,47 +372,55 @@ export default function SiteHeader({
                       {isSignedIn() ? (
                         <>
                           <div className="border-b border-[#E5E7EB] px-4 py-3">
-                            <p className="truncate text-sm font-bold text-[#101820]">{profile.name || 'Your account'}</p>
-                            {profile.email && <p className="mt-1 truncate text-xs text-gray-500">{profile.email}</p>}
+                            <p className="truncate text-sm font-bold text-[#101820]">
+                              {profile.name || 'Your account'}
+                            </p>
+
+                            {profile.email && (
+                              <p className="mt-1 truncate text-xs text-gray-500">
+                                {profile.email}
+                              </p>
+                            )}
                           </div>
-                          {/* Sign out button */}
-                          {isSignedIn() && (
-                            <button
-                              type="button"
-                              onClick={signOut}
-                              className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] text-[#101820] transition-colors hover:bg-gray-50"
-                            >
-                              <LogOut size={18} className="text-[#EF4444]" />
-                              Sign out
-                            </button>
-                          )}
+
+                          <button
+                            type="button"
+                            onClick={signOut}
+                            className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] text-[#101820] transition-colors hover:bg-gray-50"
+                          >
+                            <LogOut size={18} className="text-[#EF4444]" />
+                            Sign out
+                          </button>
                         </>
-                      ) : <>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setIsProfileOpen(false);
-                          openAuthPopup('signup');
-                        }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold text-[#101820] transition-colors hover:bg-gray-50"
-                      >
-                        <UserPlus size={18} className="text-[#0E8FA8]" />
-                        Create account
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setIsProfileOpen(false);
-                          openAuthPopup('signin');
-                        }}
-                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] text-[#101820] transition-colors hover:bg-gray-50"
-                      >
-                        <LogIn size={18} className="text-[#6B7280]" />
-                        Log in
-                      </button>
-                      </>}
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsProfileOpen(false);
+                              openAuthPopup('signup');
+                            }}
+                            className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold text-[#101820] transition-colors hover:bg-gray-50"
+                          >
+                            <UserPlus size={18} className="text-[#0E8FA8]" />
+                            Create account
+                          </button>
+
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsProfileOpen(false);
+                              openAuthPopup('signin');
+                            }}
+                            className="flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] text-[#101820] transition-colors hover:bg-gray-50"
+                          >
+                            <LogIn size={18} className="text-[#6B7280]" />
+                            Log in
+                          </button>
+                        </>
+                      )}
 
                       <div className="my-2 border-t border-[#E5E7EB]" />
 
@@ -309,6 +432,7 @@ export default function SiteHeader({
                         <Store size={18} className="text-[#6B7280]" />
                         {ctaLabel}
                       </Link>
+
                       <Link
                         href="/connectors"
                         role="menuitem"
@@ -317,7 +441,6 @@ export default function SiteHeader({
                         <Users size={18} className="text-[#6B7280]" />
                         Connectors
                       </Link>
-
                     </div>
                   </div>
                 </div>
@@ -326,67 +449,200 @@ export default function SiteHeader({
           </div>
         </div>
       </header>
-      </div>
+    </div>
   );
 
   return (
     <>
-      {headerHost ? createPortal(fixedHeader, headerHost) : fixedHeader}
-      <div aria-hidden="true" className="h-18 sm:h-20" />
+      {headerHost
+        ? createPortal(fixedHeader, headerHost)
+        : fixedHeader}
 
-      {/* The drawer is portaled to body so page overflow and stacking contexts cannot trap it. */}
-      {isMenuOpen && headerHost && createPortal(
-        <>
-          <div className="fixed inset-0 z-[110] bg-black/30 backdrop-blur-[2px] lg:hidden animate-fadeIn" onClick={() => setIsMenuOpen(false)} />
-          <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" className="fixed inset-0 z-[120] overflow-y-auto bg-white shadow-2xl lg:hidden animate-menuOpen" style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-            <div className="flex min-h-full flex-col p-5">
-              <div className="mb-6 flex items-center justify-between">
-                <Link href="/" onClick={() => setIsMenuOpen(false)} className="flex shrink-0 items-center gap-0.5" aria-label="Koombo home">
-                  <img src="/re.png" alt="" aria-hidden="true" className="h-9 w-auto shrink-0 object-contain sm:h-12" />
-                  <span className="kb-lufga -ml-0.5 whitespace-nowrap text-[48px] font-black leading-none tracking-[-0.05em] text-[#2B2D31] sm:text-[58px]">Koombo</span>
-                </Link>
-                <button type="button" onClick={() => setIsMenuOpen(false)} className="rounded-full p-2 transition-colors hover:bg-gray-100" aria-label="Close menu"><X size={22} className="text-[#101820]" strokeWidth={2} /></button>
-              </div>
+      <div aria-hidden="true" className="h-20 sm:h-24" />
 
-              <nav aria-label="Mobile navigation" className="flex-1 space-y-1">
-                {navLinks.map((link) => {
-                  const Icon = link.icon;
-                  const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
-                  return <Link key={link.label} href={link.href} onClick={() => setIsMenuOpen(false)} className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base transition-all ${isActive ? 'bg-[#6D28D9]/10 font-semibold text-[#6D28D9]' : 'text-[#101820] hover:bg-gray-50'}`}><Icon size={20} strokeWidth={2} /><span>{link.label}</span></Link>;
-                })}
-              </nav>
+      {isMenuOpen &&
+        headerHost &&
+        createPortal(
+          <>
+            <div
+              className="fixed inset-0 z-[110] animate-fadeIn bg-black/30 backdrop-blur-[2px] lg:hidden"
+              onClick={() => setIsMenuOpen(false)}
+            />
 
-              <div className="mt-6 space-y-3 border-t border-gray-100 pt-6">
-                <Link href="/seller" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-base font-semibold text-[#101820] transition-all hover:bg-gray-50"><Store size={18} strokeWidth={2} />{ctaLabel}</Link>
-                {isSignedIn() ? (
-                  <div className="space-y-2 rounded-xl border border-gray-200 p-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0E8FA8] font-bold text-white">{profile.avatarUrl ? <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" /> : profile.name ? profile.name.trim().charAt(0).toUpperCase() : <User size={20} fill="currentColor" strokeWidth={0} />}</span>
-                      <div className="min-w-0"><p className="truncate text-sm font-bold text-[#101820]">{profile.name || 'Your account'}</p>{profile.email && <p className="truncate text-xs text-gray-500">{profile.email}</p>}</div>
+            <div
+              id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              className="fixed inset-0 z-[120] animate-menuOpen overflow-y-auto bg-white shadow-2xl lg:hidden"
+              style={{
+                paddingTop: 'env(safe-area-inset-top)',
+                paddingBottom: 'env(safe-area-inset-bottom)',
+              }}
+            >
+              <div className="flex min-h-full flex-col p-5">
+                <div className="mb-6 flex items-center justify-between">
+                  <KoomboLogo onClick={() => setIsMenuOpen(false)} />
+
+                  <button
+                    type="button"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="rounded-full p-2 transition-colors hover:bg-gray-100"
+                    aria-label="Close menu"
+                  >
+                    <X size={22} className="text-[#101820]" strokeWidth={2} />
+                  </button>
+                </div>
+
+                <nav
+                  aria-label="Mobile navigation"
+                  className="flex-1 space-y-1"
+                >
+                  {navLinks.map((link) => {
+                    const Icon = link.icon;
+
+                    const isActive =
+                      link.href === '/'
+                        ? pathname === '/'
+                        : pathname.startsWith(link.href);
+
+                    return (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base text-[#101820] transition-all ${
+                          isActive
+                            ? 'bg-[#6B21A8]/10 font-semibold'
+                            : 'hover:bg-gray-50'
+                        }`}
+                      >
+                        <Icon size={20} strokeWidth={2} />
+                        <span>{link.label}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <div className="mt-6 space-y-3 border-t border-gray-100 pt-6">
+                  <Link
+                    href="/seller"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-base font-semibold text-[#101820] transition-all hover:bg-gray-50"
+                  >
+                    <Store size={18} strokeWidth={2} />
+                    {ctaLabel}
+                  </Link>
+
+                  {isSignedIn() ? (
+                    <div className="space-y-2 rounded-xl border border-gray-200 p-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#0E8FA8] font-bold text-white">
+                          {profile.avatarUrl ? (
+                            <img
+                              src={profile.avatarUrl}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          ) : profile.name ? (
+                            profile.name.trim().charAt(0).toUpperCase()
+                          ) : (
+                            <User size={20} fill="currentColor" strokeWidth={0} />
+                          )}
+                        </span>
+
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-[#101820]">
+                            {profile.name || 'Your account'}
+                          </p>
+
+                          {profile.email && (
+                            <p className="truncate text-xs text-gray-500">
+                              {profile.email}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={signOut}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-base font-semibold text-red-600 transition-all hover:bg-red-50"
+                      >
+                        <LogOut size={18} strokeWidth={2} />
+                        Sign out
+                      </button>
                     </div>
-                    <button type="button" onClick={signOut} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-base font-semibold text-red-600 transition-all hover:bg-red-50"><LogOut size={18} strokeWidth={2} />Sign out</button>
-                  </div>
-                ) : <>
-                  <button type="button" onClick={() => { setIsMenuOpen(false); openAuthPopup('signup'); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-4 py-3 text-base font-bold text-white transition-all hover:bg-[#5B21B6]"><UserPlus size={18} strokeWidth={2} />Create account</button>
-                  <button type="button" onClick={() => { setIsMenuOpen(false); openAuthPopup('signin'); }} className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-base font-semibold text-[#101820] transition-all hover:bg-gray-50"><LogIn size={18} strokeWidth={2} />Log in</button>
-                </>}
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          openAuthPopup('signup');
+                        }}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6D28D9] px-4 py-3 text-base font-bold text-white transition-all hover:bg-[#5B21B6]"
+                      >
+                        <UserPlus size={18} strokeWidth={2} />
+                        Create account
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          openAuthPopup('signin');
+                        }}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-3 text-base font-semibold text-[#101820] transition-all hover:bg-gray-50"
+                      >
+                        <LogIn size={18} strokeWidth={2} />
+                        Log in
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </>, headerHost,
-      )}
+          </>,
+          headerHost
+        )}
 
       <style jsx global>{`
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes menuOpen { from { opacity: 0; transform: translateX(8%); } to { opacity: 1; transform: translateX(0); } }
-        .animate-menuOpen { animation: menuOpen 180ms ease-out both; }
-
-        @media (prefers-reduced-motion: reduce) {
-          *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
         }
 
-        .kb-lufga {
-          font-family: 'Lufga', 'DM Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+        @keyframes menuOpen {
+          from {
+            opacity: 0;
+            transform: translateX(8%);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 180ms ease-out both;
+        }
+
+        .animate-menuOpen {
+          animation: menuOpen 180ms ease-out both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+          }
         }
       `}</style>
     </>

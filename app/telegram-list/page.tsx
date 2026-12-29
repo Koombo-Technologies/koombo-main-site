@@ -321,7 +321,7 @@ export default function ListYourProducts({ onLearnMore }: { onLearnMore?: () => 
             <Reveal from="right" delay={120}>
               <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-[#F6F6F6]">
                 <div className="relative min-h-[300px] flex-1 overflow-hidden bg-black">
-                  <Photo src="/77.jpg" alt="Shoppers enjoying a live shopping event"><span /></Photo>
+                  <Photo src="/77.jpg" alt="Shoppers discovering products through video"><span /></Photo>
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                   <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 flex-col items-center gap-2">
                     <span className="lp-float inline-flex items-center gap-1.5 rounded-full bg-[#6D28D9] px-3 py-1 text-[10px] font-bold text-white shadow"><img src="/logo-white.png" alt="" className="h-2.5 w-auto" onError={(e) => ((e.target as HTMLImageElement).style.display = "none")} />Local</span>
@@ -329,7 +329,7 @@ export default function ListYourProducts({ onLearnMore }: { onLearnMore?: () => 
                   </div>
                 </div>
                 <div className="p-7 sm:p-8">
-                  <p className="text-[12px] font-extrabold uppercase tracking-[.16em] text-[#6D28D9]">Live shopping</p>
+                  <p className="text-[12px] font-extrabold uppercase tracking-[.16em] text-[#6D28D9]">Video shopping</p>
                   <p className="mt-3 text-[20px] font-semibold leading-snug tracking-[-0.02em]">Go live, show your products and let shoppers buy as they watch.</p>
                 </div>
               </div>

@@ -12,7 +12,7 @@ type Moment = { src: string; from: string; to: string; toast?: Toast };
 const MOMENTS: Moment[] = [
   { src: "/bb.png", from: "#E9A27C", to: "#7A4A3A", toast: { title: "New follower 🎉", text: "Ama's Boutique started following you", time: "34m ago", pos: "top-[50%]" } },
   { src: "/44.jpg", from: "#C98A6B", to: "#4A2F28" },
-  { src: "/77.jpg", from: "#D8D2CC", to: "#6F6A66", toast: { title: "Vendor went live 🔴", text: "Kofi Kicks is selling sneakers right now", time: "12m ago", pos: "top-[24%]" } },
+  { src: "/77.jpg", from: "#D8D2CC", to: "#6F6A66", toast: { title: "New product video", text: "Kofi Kicks shared a sneaker video", time: "12m ago", pos: "top-[24%]" } },
   { src: "/o.jpeg", from: "#E8D9C8", to: "#7B5B44", toast: { title: "Order accepted ✅", text: "Your vendor has accepted your order", time: "3m ago", pos: "bottom-3" } },
   { src: "/9.jpg", from: "#B7D8DD", to: "#3F6E78", toast: { title: "Someone liked your post ❤️", text: "Efua and 48 others liked your style pic", time: "1h ago", pos: "top-[38%]" } },
   { src: "/7.jpg", from: "#F0C9A8", to: "#8A5A3C", toast: { title: "New drop 🛍️", text: "Zainab Beauty just posted 3 new items", time: "5m ago", pos: "bottom-3" } },

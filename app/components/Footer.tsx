@@ -2,7 +2,6 @@
 
 import CookieSettingsButton from './cookies/CookieSettingsButton';
 
-const WEB_APP_URL = 'https://your-koombo-app-url.com';
 const WHATSAPP_URL = 'https://wa.me/233000000000';
 
 const SOCIALS = [
@@ -19,16 +18,7 @@ const SOCIALS = [
     label: 'Instagram',
     href: 'https://www.instagram.com/your-koombo-handle',
     icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-5 w-5"
-        aria-hidden="true"
-      >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -90,74 +80,21 @@ function ArrowUp({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
-function PlayIcon({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
-    </svg>
-  );
-}
-
 const FOCUS = 'outline-none focus-visible:ring-4 focus-visible:ring-white/40';
-
-/* A small sample "live product" card: the one memorable moment in the footer. */
-function LiveCardPreview() {
-  return (
-    <div className="relative mx-auto h-[190px] w-full max-w-[230px]" aria-hidden="true">
-      {/* chat bubble */}
-      <div className="absolute -left-2 bottom-4 z-20 -rotate-3 rounded-xl rounded-bl-sm border-[3px] border-[#111] bg-teal-300 px-3 py-1.5 text-xs font-extrabold text-[#111] shadow-[3px_3px_0_#111] sm:-left-8">
-        Is it still available?
-      </div>
-
-      {/* video card */}
-      <div className="absolute right-0 top-0 z-10 h-full w-[72%] rotate-[4deg] overflow-hidden rounded-[20px] border-[3px] border-[#111] bg-gradient-to-br from-teal-300 via-cyan-400 to-blue-500 shadow-[6px_6px_0_#111]">
-        {/* top row */}
-        <div className="flex items-center justify-between p-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111] bg-white px-2.5 py-1 text-xs font-extrabold text-[#111]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
-            </span>
-            Live
-          </span>
-          <span className="rounded-full bg-black/45 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
-            128 watching
-          </span>
-        </div>
-
-        {/* play button */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#111] bg-white text-[#111] shadow-[2px_2px_0_#111]">
-            <PlayIcon className="ml-0.5 h-4 w-4" />
-          </span>
-        </div>
-
-        {/* product strip */}
-        <div className="absolute inset-x-0 bottom-0 border-t-[3px] border-[#111] bg-white p-2.5 text-[#111]">
-          <p className="truncate text-xs font-extrabold">Handwoven kente tote</p>
-          <div className="mt-1 flex items-center justify-between">
-            <span className="text-sm font-bold text-[#5B21B6]">GH₵ 180</span>
-            <span className="rounded-lg bg-[#111] px-3 py-1 text-xs font-bold text-white">Buy</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function KoomboFooter() {
   return (
     <footer
       className="relative w-full overflow-hidden bg-[#15131a] text-white"
-      style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
+      style={{ fontFamily: 'var(--font-jakarta), sans-serif' }}
     >
       <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-12 sm:px-8 sm:pt-14 lg:px-12">
-        {/* ---------- CALL TO ACTION ---------- */}
+
+        {/* CALL TO ACTION */}
         <section
           aria-labelledby="footer-cta-title"
           className="relative hidden overflow-hidden rounded-[28px] border-[3px] border-white bg-[#5B21B6] p-5 shadow-[5px_5px_0_#fff] sm:p-7 md:block lg:px-10 lg:py-8"
         >
-          {/* decorative rings */}
           <svg
             aria-hidden="true"
             viewBox="0 0 400 400"
@@ -172,52 +109,65 @@ export default function KoomboFooter() {
             <circle cx="200" cy="200" r="198" />
           </svg>
 
-          <div className="relative grid items-center gap-6 md:grid-cols-[1.6fr_1fr] md:gap-6">
+          <div className="relative">
             <div className="max-w-xl">
               <h2
                 id="footer-cta-title"
                 className="text-balance text-[24px] font-extrabold leading-[1.15] tracking-[-0.025em] sm:text-[30px]"
               >
-                See it live before you buy it.
+                See the real product in video before you buy.
               </h2>
+
               <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
                 Shop real product videos from sellers near you, or list your own in seconds with Shuri.
               </p>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href={WEB_APP_URL}
+                  href="/lister"
                   className={`group inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-[3px] border-[#111] bg-white px-5 text-sm font-extrabold text-[#111] shadow-[4px_4px_0_#111] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#111] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none ${FOCUS}`}
                 >
-                  Start shopping
+                  Start selling
                   <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
-
-            <LiveCardPreview />
           </div>
         </section>
 
-        {/* ---------- MAIN ---------- */}
+        {/* MAIN FOOTER */}
         <div className="mt-0 grid gap-12 md:mt-12 lg:grid-cols-12 lg:gap-10">
-          {/* Brand */}
+
+          {/* BRAND */}
           <div className="lg:col-span-4">
-            <a href="/" className={`group inline-flex items-center gap-0.5 rounded-lg ${FOCUS}`} aria-label="Koombo home">
+            <a
+              href="/"
+              className={`group inline-flex select-none items-center gap-1 rounded-lg ${FOCUS}`}
+              aria-label="Koombo home"
+            >
               <img
                 src="/re.png"
                 alt=""
                 aria-hidden="true"
                 className="h-14 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-16"
               />
-                <span className="kb-footer-lufga -ml-0.5 whitespace-nowrap text-[50px] font-black leading-none tracking-[-0.04em] text-white sm:text-[60px]">
+
+              {/* EXTRA-BOLD KOOMBO WORDMARK */}
+              <span
+                aria-hidden="true"
+                className={`koombo-logo-type whitespace-nowrap text-[clamp(52px,15vw,64px)] leading-none tracking-[-0.065em] text-white sm:text-[76px] lg:text-[60px] xl:text-[72px]`}
+                style={{
+                  WebkitTextStroke: '1.5px #FFFFFF',
+                  paintOrder: 'stroke fill',
+                }}
+              >
                 Koombo
               </span>
             </a>
 
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/75">
-              Discover authentic products, follow trusted sellers, and shop the way your community does: live,
-              local, and personal.
+              Discover authentic products, follow trusted sellers, and shop through videos the way your community
+              does: local and personal.
             </p>
 
             <ul className="mt-6 flex items-center gap-3">
@@ -237,12 +187,21 @@ export default function KoomboFooter() {
             </ul>
           </div>
 
-          {/* Links + support */}
+          {/* LINKS AND SUPPORT */}
           <div className="lg:col-span-8 lg:pl-8">
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+            <nav
+              aria-label="Footer"
+              className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3"
+            >
               {LINK_GROUPS.map((g, gi) => (
-                <div key={g.title} className={gi === 2 ? 'col-span-2 sm:col-span-1' : ''}>
-                  <h3 className="border-b-2 border-white/15 pb-3 text-base font-extrabold text-white">{g.title}</h3>
+                <div
+                  key={g.title}
+                  className={gi === 2 ? 'col-span-2 sm:col-span-1' : ''}
+                >
+                  <h3 className="border-b-2 border-white/15 pb-3 text-base font-extrabold text-white">
+                    {g.title}
+                  </h3>
+
                   <ul className="mt-4 space-y-3">
                     {g.links.map((item) => (
                       <li key={item.label}>
@@ -252,11 +211,12 @@ export default function KoomboFooter() {
                         >
                           <span className="relative">
                             {item.label}
-                            <span className="absolute -bottom-0.5 left-0 h-[2px] w-0 bg-teal-300 transition-all duration-300 group-hover:w-full" />
+                            <span className="absolute -bottom-0.5 left-0 h-[2px] w-0 bg-[#FF8A3D] transition-all duration-300 group-hover:w-full" />
                           </span>
                         </a>
                       </li>
                     ))}
+
                     {g.cookies && (
                       <li>
                         <CookieSettingsButton className="text-left text-[15px]" />
@@ -267,17 +227,22 @@ export default function KoomboFooter() {
               ))}
             </nav>
 
-            {/* Support strip */}
+            {/* SUPPORT STRIP */}
             <div className="mt-12 flex flex-col gap-4 rounded-2xl border-2 border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-base font-extrabold">Need a hand getting started?</p>
-                <p className="mt-1 text-sm text-white/70">Message us on WhatsApp and we will help you set up.</p>
+                <p className="text-base font-extrabold">
+                  Need a hand getting started?
+                </p>
+                <p className="mt-1 text-sm text-white/70">
+                  Message us on WhatsApp and we will help you set up.
+                </p>
               </div>
+
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-teal-300 px-5 text-sm font-extrabold text-[#111] transition-colors duration-200 hover:bg-white ${FOCUS}`}
+                className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#FF8A3D] px-5 text-sm font-extrabold text-[#111] transition-colors duration-200 hover:bg-[#FFA86B] ${FOCUS}`}
               >
                 Chat on WhatsApp
               </a>
@@ -285,9 +250,11 @@ export default function KoomboFooter() {
           </div>
         </div>
 
-        {/* ---------- BOTTOM BAR ---------- */}
+        {/* BOTTOM BAR */}
         <div className="mt-14 flex flex-col-reverse items-start justify-between gap-5 border-t-2 border-white/15 pt-6 sm:flex-row sm:items-center">
-          <p className="text-sm text-white/70">© 2026 Koombo, Inc. All rights reserved.</p>
+          <p className="text-sm text-white/70">
+            © 2026 Koombo, Inc. All rights reserved.
+          </p>
 
           <button
             type="button"
@@ -301,32 +268,6 @@ export default function KoomboFooter() {
       </div>
 
       <style jsx global>{`
-        @font-face {
-          font-family: 'Lufga';
-          src: url('/fonts/Lufga-Bold.woff2') format('woff2');
-          font-weight: 700;
-          font-style: normal;
-          font-display: swap;
-        }
-        @font-face {
-          font-family: 'Lufga';
-          src: url('/fonts/Lufga-ExtraBold.woff2') format('woff2');
-          font-weight: 800;
-          font-style: normal;
-          font-display: swap;
-        }
-        @font-face {
-          font-family: 'Lufga';
-          src: url('/fonts/Lufga-Black.woff2') format('woff2');
-          font-weight: 900;
-          font-style: normal;
-          font-display: swap;
-        }
-        .kb-footer-lufga {
-          font-family: 'Lufga', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-          -webkit-text-stroke: 1.2px currentColor;
-          paint-order: stroke fill;
-        }
         @media (prefers-reduced-motion: reduce) {
           footer *,
           footer *::before,

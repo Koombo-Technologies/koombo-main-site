@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ShoppingBag, X } from 'lucide-react';
-import { hasAuthenticated } from '../../lib/auth-popup';
+import { hasAuthenticated, isAuthPopupActive } from '../../lib/auth-popup';
 
 const PERKS = ['Designed with your shop name', 'Sized for WhatsApp, Status and print', 'Account setup takes about a minute'];
 
@@ -40,10 +40,9 @@ export default function SellerFlyerPopup() {
     };
 
     const force = new URLSearchParams(window.location.search).has('flyer');
-    // Always show on a fresh page load so the offer is visible during rollout.
-    // The `flyer` query flag still opens it immediately for quick previews.
     const timer = window.setTimeout(() => {
-      if (!hasAuthenticated()) setOpen(true);
+      // Avoid stacking the seller promotion over an account prompt already on screen.
+      if (!hasAuthenticated() && !isAuthPopupActive()) setOpen(true);
     }, force ? 300 : 4000);
 
     window.addEventListener('koombo:auth-completed', stopPopup);

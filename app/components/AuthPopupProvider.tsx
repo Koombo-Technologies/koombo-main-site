@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AuthModal, { AuthMode, AuthProvider } from './AuthModal';
 import { getApiBaseUrl } from '../../lib/auth-config';
-import { OPEN_AUTH_EVENT, hasAuthenticated, markAuthCompleted } from '../../lib/auth-popup';
+import { OPEN_AUTH_EVENT, hasAuthenticated, hasSeenAuthPopup, markAuthCompleted, markAuthPopupSeen, setAuthPopupActive } from '../../lib/auth-popup';
 
 export default function AuthPopupProvider() {
   const [open, setOpen] = useState(false);
@@ -14,7 +14,9 @@ export default function AuthPopupProvider() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!hasAuthenticated()) {
+    if (!hasAuthenticated() && !hasSeenAuthPopup()) {
+      markAuthPopupSeen();
+      setAuthPopupActive(true);
       setMode('signup');
       setOpen(true);
     }
@@ -22,11 +24,16 @@ export default function AuthPopupProvider() {
     const onOpenAuth = (event: Event) => {
       const requestedMode = (event as CustomEvent<{ mode?: AuthMode }>).detail?.mode;
       setError('');
+      markAuthPopupSeen();
+      setAuthPopupActive(true);
       setMode(requestedMode === 'signup' ? 'signup' : 'signin');
       setOpen(true);
     };
 
-    const onAuthCompleted = () => setOpen(false);
+    const onAuthCompleted = () => {
+      setAuthPopupActive(false);
+      setOpen(false);
+    };
 
     window.addEventListener(OPEN_AUTH_EVENT, onOpenAuth);
     window.addEventListener('koombo:auth-completed', onAuthCompleted);
@@ -130,6 +137,8 @@ export default function AuthPopupProvider() {
     <AuthModal
       open={open}
       onClose={() => {
+        markAuthPopupSeen();
+        setAuthPopupActive(false);
         setOpen(false);
       }}
       initialMode={mode}
