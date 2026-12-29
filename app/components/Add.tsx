@@ -11,7 +11,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ShoppingBag, Heart, MessageCircle, Share2 } from 'lucide-react';
-import SiteHeader from '../components/SiteHeader';
 
 const BANNER = '#D4C1F6'; // light royal purple
 const ROYAL = '#5420A8';
@@ -90,8 +89,7 @@ export default function KoomboVideoHero() {
 
 	return (
 		<>
-			<SiteHeader />
-			<main className="kl" style={{ color: INK }}>
+			<section className="kl" style={{ color: INK }}>
 				<style>{`
 					.kl { font-family: "Ubuntu", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 					@keyframes kl-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
@@ -283,7 +281,7 @@ export default function KoomboVideoHero() {
 						</ol>
 					</div>
 				</section>
-			</main>
+			</section>
 		</>
 	);
 }

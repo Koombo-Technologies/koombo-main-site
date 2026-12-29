@@ -6,7 +6,7 @@
  */
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 import GoogleButton from '../../components/GoogleButton';
 import SiteHeader from '../../components/SiteHeader';
 import KoomboFooter from '../../components/Footer';
@@ -30,6 +30,7 @@ function safeNext(value: string | null) {
 
 export default function SellerSignInPage() {
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -205,6 +206,7 @@ export default function SellerSignInPage() {
                       onChange={(event) => { setEmail(event.target.value); setError(''); }}
                       aria-invalid={Boolean(error)}
                     />
+                    {EMAIL_PATTERN.test(email.trim()) && <Check size={18} aria-label="Valid email format" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600" />}
                   </div>
                 </div>
 
@@ -223,9 +225,11 @@ export default function SellerSignInPage() {
                       placeholder="Enter your password"
                       required
                       disabled={loading}
-                      onChange={() => setError('')}
+                      value={password}
+                      onChange={(event) => { setPassword(event.target.value); setError(''); }}
                       aria-invalid={Boolean(error)}
                     />
+                    {password.length > 0 && <Check size={18} aria-label="Password entered" className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 text-emerald-600" />}
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}

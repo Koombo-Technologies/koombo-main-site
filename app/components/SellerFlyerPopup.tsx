@@ -40,16 +40,35 @@ export default function SellerFlyerPopup() {
     };
 
     const force = new URLSearchParams(window.location.search).has('flyer');
-    const timer = window.setTimeout(() => {
-      // Avoid stacking the seller promotion over an account prompt already on screen.
-      if (!hasAuthenticated() && !isAuthPopupActive()) setOpen(true);
-    }, force ? 300 : 4000);
+    const delay = force ? 300 : 4000;
+    let timer: number | undefined;
+    const schedulePopup = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (document.body.dataset.koomboMobileMenuOpen === 'true') return;
+        // Avoid stacking the seller promotion over an account prompt already on screen.
+        if (!hasAuthenticated() && !isAuthPopupActive()) setOpen(true);
+      }, delay);
+    };
+    const onMobileMenu = (event: Event) => {
+      const isOpen = (event as CustomEvent<{ open?: boolean }>).detail?.open;
+      if (isOpen) {
+        window.clearTimeout(timer);
+        setOpen(false);
+      } else {
+        schedulePopup();
+      }
+    };
 
+    schedulePopup();
+
+    window.addEventListener('koombo:mobile-menu', onMobileMenu);
     window.addEventListener('koombo:auth-completed', stopPopup);
     window.addEventListener('storage', stopPopup);
 
     return () => {
       window.clearTimeout(timer);
+      window.removeEventListener('koombo:mobile-menu', onMobileMenu);
       window.removeEventListener('koombo:auth-completed', stopPopup);
       window.removeEventListener('storage', stopPopup);
     };

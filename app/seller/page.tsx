@@ -135,9 +135,9 @@ export default function SellerEntryPage() {
 								</div>
 							</div>
 
-							{/* Shuri AI listing card */}
-							<div className="k-pop absolute left-1/2 top-[150px] w-[88%] max-w-[330px] -translate-x-1/2 sm:top-[156px] lg:top-[48%] lg:w-[86%]" style={{ animationDelay: '1.1s' }}>
-								<div className="rounded-3xl border border-white/60 bg-white/95 p-3.5 shadow-2xl backdrop-blur sm:p-4">
+							{/* Shuri AI listing card (desktop only: hidden on mobile and tablet) */}
+							<div className="k-pop absolute left-1/2 top-[48%] hidden w-[86%] max-w-[330px] -translate-x-1/2 lg:block" style={{ animationDelay: '1.1s' }}>
+								<div className="rounded-3xl border border-white/60 bg-white/95 p-4 shadow-2xl backdrop-blur">
 									<div className="flex items-center gap-3">
 										<span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#5420A8] text-xs font-black text-white">AI</span>
 										<div className="min-w-0 flex-1">
@@ -186,7 +186,7 @@ export default function SellerEntryPage() {
 								Seller onboarding
 							</p>
 
-							<h1 className="k-rise max-w-lg text-[1.75rem] font-black leading-[1.08] tracking-tight text-[#35106F] min-[400px]:text-[2rem] sm:text-4xl lg:text-[2.6rem] xl:text-5xl" style={{ animationDelay: '.6s' }}>
+							<h1 className="k-rise max-w-lg text-[1.75rem] font-black leading-[1.08] tracking-tight !text-black min-[400px]:text-[2rem] sm:text-4xl lg:text-[2.6rem] xl:text-5xl" style={{ animationDelay: '.6s' }}>
 								Grow your business with Koombo
 							</h1>
 
@@ -197,13 +197,13 @@ export default function SellerEntryPage() {
 							<div className="k-rise mt-6 grid gap-3 sm:grid-cols-2" style={{ animationDelay: '.8s' }}>
 								<Link
 									href="/seller/setup"
-									className="k-btn order-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[#5420A8] px-5 text-base font-bold text-white shadow-lg shadow-[#5420A8]/30 transition duration-300 hover:-translate-y-0.5 hover:bg-[#35106F] active:translate-y-0 active:scale-[.98] sm:order-2"
+									className="k-btn order-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-[#5420A8] px-5 text-base font-bold !text-white shadow-lg shadow-[#5420A8]/30 transition duration-300 hover:-translate-y-0.5 hover:bg-[#35106F] active:translate-y-0 active:scale-[.98] sm:order-2"
 								>
 									Create account <span aria-hidden>→</span>
 								</Link>
 								<Link
 									href="/seller/signin"
-									className="order-2 inline-flex min-h-14 items-center justify-center rounded-2xl border-2 border-[#35106F] px-5 text-base font-bold text-[#35106F] transition duration-300 hover:-translate-y-0.5 hover:bg-[#35106F] hover:text-white active:translate-y-0 active:scale-[.98] sm:order-1"
+									className="order-2 inline-flex min-h-14 items-center justify-center rounded-2xl border-2 border-[#35106F] bg-[#35106F] px-5 text-base font-bold !text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#5420A8] active:translate-y-0 active:scale-[.98] sm:order-1"
 								>
 									Sign in
 								</Link>

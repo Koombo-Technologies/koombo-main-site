@@ -4,26 +4,9 @@ import { useState, useEffect, useRef, ReactNode, TouchEvent as ReactTouchEvent }
 import Link from 'next/link';
 import SiteHeader from './SiteHeader';
 
-const SELLER_SIGNUP_ROUTE = '/seller';
-
 /* =========================================================
    ICONS
 ========================================================= */
-
-const Menu = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="3" y1="18" x2="21" y2="18" />
-  </svg>
-);
-
-const X = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
 
 const Play = () => (
   <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -40,9 +23,7 @@ const ico = (d: string, def = 22) => ({ size = def }: { size?: number }) => (
 const Shield = ico('M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4');
 const Tv = ico('M3 7h18v12H3zM8 3l4 4 4-4');
 const Bag = ico('M6 7h12l1 13H5L6 7ZM9 7a3 3 0 0 1 6 0');
-const Home = ico('M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10');
 const Users = ico('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8');
-const Radio = ico('M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z');
 const Store = ico('M4 9l1-5h14l1 5M4 9v11h16V9M4 9a3 3 0 0 0 5.3 2 3 3 0 0 0 5.4 0A3 3 0 0 0 20 9M10 20v-5h4v5');
 const Arrow = ico('M5 12h14M13 6l6 6-6 6', 20);
 const Zap = ico('M13 2L3 14h8l-1 8 10-12h-8l1-8Z');
@@ -345,29 +326,7 @@ function HeroImage({ mode = 'shop' }: { mode?: Mode }) {
 ========================================================= */
 
 export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, onSubmitAddress }: { onSignIn?: () => void; onSignUp?: () => void; onSearch?: () => void; onExplore?: () => void; onSubmitAddress?: (address: string) => void }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeNav, setActiveNav] = useState('Home');
   const [mode, setMode] = useState<'sell' | 'shop'>('shop');
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [mobileMenuOpen]);
-
-  const navLinks = [
-    { name: 'Home', href: '/', I: Home },
-    { name: 'About', href: '/about', I: Users },
-    { name: 'Connector', href: '/connectors', I: Radio },
-    { name: 'Contact Us', href: '/contact', I: Store },
-  ];
 
   const content = CONTENT[mode];
 
@@ -375,16 +334,8 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
     <section className="koombo-hero relative min-h-screen w-full overflow-x-clip bg-[#F7F7F5] text-[#101820]">
       <style>{`
         html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-        .koombo-nav-link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; color: #101820; transition: color .25s ease; }
-        .koombo-nav-link::after { position: absolute; bottom: -3px; left: 0; width: 0; height: 2px; border-radius: 2px; background: #6B21A8; content: ''; transition: width .3s ease; }
-        .koombo-nav-link:hover, .koombo-nav-link.active { color: #101820; }
-        .koombo-nav-link:hover::after, .koombo-nav-link.active::after { width: 100%; }
         .koombo-cta { transition: transform .25s ease, background-color .25s ease; }
         .koombo-cta:hover { transform: translateY(-2px); }
-        .koombo-mobile-overlay { animation: koomboFade .2s ease both; }
-        .koombo-mobile-panel { animation: koomboSlide .3s cubic-bezier(.16,1,.3,1) both; }
-        @keyframes koomboFade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes koomboSlide { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
 
         /* ---------- Hero text sizing (overrides global kb-* classes) ---------- */
         .koombo-hero .kb-hero-title {
@@ -415,32 +366,8 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
 
       <SiteHeader />
 
-      {/* MOBILE NAVIGATION */}
-      {mobileMenuOpen && <div className="koombo-mobile-overlay fixed inset-0 z-[60] bg-black/45 backdrop-blur-sm lg:hidden" onClick={() => setMobileMenuOpen(false)} />}
-      {mobileMenuOpen && (
-        <aside className="koombo-mobile-panel fixed right-0 top-0 z-[70] h-[100dvh] w-[86%] max-w-sm overflow-y-auto border-l border-[#E5E7EB] bg-white text-[#101820] shadow-2xl lg:hidden">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} aria-label="Koombo home"><img src="/logo.png" alt="Koombo" className="h-14 w-auto" /></Link>
-            <button type="button" onClick={() => setMobileMenuOpen(false)} className="rounded-xl p-2 transition-colors hover:bg-[#F0F5F8]" aria-label="Close menu"><X /></button>
-          </div>
-          <div className="px-5 py-7">
-            <nav className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link key={link.name} href={link.href} onClick={() => { setActiveNav(link.name); setMobileMenuOpen(false); }} className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-medium transition-colors ${activeNav === link.name ? 'bg-[#EAF6FE] text-[#168BD0]' : 'text-[#101820] hover:bg-[#F5F7F8]'}`}>
-                  <link.I size={21} /> {link.name}
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-7 flex flex-col gap-3 border-t border-[#E5E7EB] pt-6">
-              <Link href={SELLER_SIGNUP_ROUTE} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-base font-semibold transition-colors hover:bg-[#F5F7F8]"><Store size={22} /> Become a Vendor</Link>
-              <Link href="/watch-demo" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 rounded-xl bg-[#4C1D95] px-5 py-4 text-base font-bold text-white transition-colors hover:bg-[#5B21B6]"><Play /> Watch a Demo</Link>
-            </div>
-          </div>
-        </aside>
-      )}
-
       {/* HERO BODY */}
-      <main id="home" className="px-2 pb-4 pt-3 sm:px-4 sm:pb-8 sm:pt-4 lg:pt-4">
+      <div id="home" className="px-2 pb-4 pt-3 sm:px-4 sm:pb-8 sm:pt-4 lg:pt-4">
         <section className="mx-auto max-w-[1440px] overflow-hidden rounded-[20px] bg-[#4C1D95] px-2 pb-2 pt-7 sm:rounded-[28px] sm:px-8 sm:pb-7 sm:pt-10 lg:px-12 lg:pb-8 lg:pt-12">
 
           {/* Shop / Sell toggle */}
@@ -501,7 +428,7 @@ export default function KoomboHero({ onSignIn, onSignUp, onSearch, onExplore, on
             </p>
           </Reveal>
         </section>
-      </main>
+      </div>
     </section>
   );
 }

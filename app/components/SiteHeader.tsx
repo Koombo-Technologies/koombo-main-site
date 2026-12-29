@@ -145,6 +145,8 @@ export default function SiteHeader({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.dataset.koomboMobileMenuOpen = 'true';
+    window.dispatchEvent(new CustomEvent('koombo:mobile-menu', { detail: { open: true } }));
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsMenuOpen(false);
@@ -154,6 +156,8 @@ export default function SiteHeader({
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      delete document.body.dataset.koomboMobileMenuOpen;
+      window.dispatchEvent(new CustomEvent('koombo:mobile-menu', { detail: { open: false } }));
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [isMenuOpen]);
@@ -259,10 +263,11 @@ export default function SiteHeader({
               <button
                 type="button"
                 onClick={() => setIsMenuOpen((open) => !open)}
-                className="-mr-2 rounded-full p-3 transition-all hover:bg-gray-100 active:scale-95 lg:hidden"
+                className="-mr-2 rounded-full p-3 transition-transform active:scale-95 hover:bg-transparent active:bg-transparent lg:hidden"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
+                style={{ WebkitTapHighlightColor: 'transparent' }}
               >
                 <Menu
                   size={24}
@@ -465,7 +470,7 @@ export default function SiteHeader({
         createPortal(
           <>
             <div
-              className="fixed inset-0 z-[110] animate-fadeIn bg-black/30 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 z-210 animate-fadeIn bg-black/30 backdrop-blur-[2px] lg:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
 
@@ -474,7 +479,7 @@ export default function SiteHeader({
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation"
-              className="fixed inset-0 z-[120] animate-menuOpen overflow-y-auto bg-white shadow-2xl lg:hidden"
+              className="fixed inset-0 z-230 animate-menuOpen overflow-y-auto bg-white shadow-2xl lg:hidden"
               style={{
                 paddingTop: 'env(safe-area-inset-top)',
                 paddingBottom: 'env(safe-area-inset-bottom)',
@@ -513,7 +518,7 @@ export default function SiteHeader({
                         onClick={() => setIsMenuOpen(false)}
                         className={`flex items-center gap-3 rounded-xl px-4 py-3.5 text-base text-[#101820] transition-all ${
                           isActive
-                            ? 'bg-[#6B21A8]/10 font-semibold'
+                            ? 'bg-[#F4F0FA] font-semibold'
                             : 'hover:bg-gray-50'
                         }`}
                       >
