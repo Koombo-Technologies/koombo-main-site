@@ -1,5 +1,6 @@
+
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import ShuriChatButton from './components/ShuriChatButton'
 import ScrollReveal from './components/ScrollReveal'
 import { CookieConsentProvider } from './components/cookies/CookieConsentProvider'
@@ -10,11 +11,12 @@ import SellerFlyerPopup from './components/SellerFlyerPopup'
 import { defaultDescription, defaultKeywords, siteName, siteUrl } from '../lib/site'
 import './globals.css'
 
-const jakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+// Locally hosted Plus Jakarta Sans font
+const jakartaSans = localFont({
+  src: './fonts/PlusJakartaSans-Variable.woff2',
   display: 'swap',
   variable: '--font-jakarta',
+  weight: '200 800',
 })
 
 const seoTitle = 'Koombo — AI-Powered Social Commerce'
@@ -192,7 +194,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${jakartaSans.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={jakartaSans.variable}
+    >
       <body className="antialiased">
         <script
           type="application/ld+json"
