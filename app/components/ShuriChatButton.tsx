@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Bot, SendHorizontal, Sparkles, X } from 'lucide-react';
 import { useCookieConsent } from './cookies/CookieConsentProvider';
 
@@ -22,6 +23,7 @@ type ShuriProduct = {
 };
 
 export default function ShuriChatButton() {
+  const pathname = usePathname();
   const { isReady } = useCookieConsent();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -116,7 +118,11 @@ export default function ShuriChatButton() {
     }
   }
 
-  if (!isReady) {
+  const isDashboard = pathname.startsWith('/sellers/')
+    || pathname.startsWith('/seller/dashboard/')
+    || pathname === '/about/connectors/dashboard';
+
+  if (!isReady || isDashboard) {
     return null;
   }
 

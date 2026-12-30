@@ -220,7 +220,6 @@ export default function SellerDashboardPage() {
   const [replyText, setReplyText] = useState("");
   const [sendingReply, setSendingReply] = useState(false);
   const [telegramBusy, setTelegramBusy] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
   const [telegramMessage, setTelegramMessage] = useState("");
   const [selectedMessageChannels, setSelectedMessageChannels] = useState<string[]>(["telegram"]);
   const [unreadMessages, setUnreadMessages] = useState(0);
@@ -560,21 +559,7 @@ export default function SellerDashboardPage() {
   const groups: Record<string, Listing[]> = { All: listings, Active: activeListings, Pending: pendingListings, Sold: soldListings };
   const shown = groups[filter].filter((l) => `${l.title || l.name} ${l.category}`.toLowerCase().includes(query.trim().toLowerCase()));
 
-  const [sales, storePath] = [buildSales(soldListings, range), `/store/${encodeURIComponent(seller?.id || seller?._id || sellerId)}`];
-  const shareStore = () => setShareOpen(true);
-  const storeUrl = typeof window !== "undefined" ? `${window.location.origin}${storePath}` : storePath;
-  const shareText = `Check out ${name} on Koombo!`;
-  const shareTargets = [
-    { name: "WhatsApp", detail: "Share with chats and groups", icon: "W", className: "bg-[#25D366]", href: `https://wa.me/?text=${encodeURIComponent(`${shareText} ${storeUrl}`)}` },
-    { name: "Facebook", detail: "Post to your Facebook feed", icon: "f", className: "bg-[#1877F2]", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(storeUrl)}` },
-    { name: "Instagram", detail: "Copy your link for Instagram", icon: "◎", className: "bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45]", href: "" },
-    { name: "Telegram", detail: "Send to Telegram contacts", icon: "➤", className: "bg-[#229ED9]", href: `https://t.me/share/url?url=${encodeURIComponent(storeUrl)}&text=${encodeURIComponent(shareText)}` },
-    { name: "X", detail: "Share a post on X", icon: "𝕏", className: "bg-[#171717]", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(storeUrl)}&text=${encodeURIComponent(shareText)}` },
-  ];
-  const copyStoreLink = async () => {
-    try { await navigator.clipboard.writeText(storeUrl); setShareOpen(false); setNotice({ type: "ok", text: "Store link copied." }); }
-    catch { setNotice({ type: "err", text: "Couldn’t copy your store link." }); }
-  };
+  const sales = buildSales(soldListings, range);
 
   const upload = (kind: "avatar" | "cover", text: string, cls: string) => (
     <label className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-xl px-4 text-[14px] font-bold ${cls}`}>
@@ -628,7 +613,6 @@ export default function SellerDashboardPage() {
               <div className="mb-2 grid h-9 w-9 place-items-center rounded-xl bg-white text-[#5420A8] shadow-sm"><Icon name="Store" /></div>
               <p className="m-0 truncate text-[13px] font-extrabold">{name}</p>
               <p className="mb-3 mt-1 text-[11px] leading-relaxed text-[#716A7E]">Your Koombo storefront is ready to grow.</p>
-              <button type="button" onClick={shareStore} className="min-h-9 w-full rounded-xl border-0 bg-white text-[12px] font-extrabold text-[#5420A8] shadow-sm hover:bg-[#5420A8] hover:text-white">Share your store</button>
             </div>
             <div className="flex items-center gap-3 border-t border-[#EEEAF3] px-1 pt-4">
               <Avatar src={seller?.avatarUrl} label={name} size="h-10 w-10" />
@@ -644,10 +628,10 @@ export default function SellerDashboardPage() {
         </aside>
 
         {/* Main dashboard canvas */}
-        <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#F8F7FB] pb-[calc(env(safe-area-inset-bottom)+104px)] lg:ml-[264px] lg:min-h-screen lg:pb-10">
+        <div className="min-h-[100dvh] w-full overflow-x-clip bg-[#F8F7FB] pb-[calc(env(safe-area-inset-bottom)+116px)] lg:ml-[264px] lg:min-h-screen lg:pb-10">
           <div className="h-[env(safe-area-inset-top)] lg:hidden" />
 
-        <header className="bg-gradient-to-bl from-[#D9F3F5] via-white to-white px-4 pb-5 pt-4 lg:flex lg:min-h-[154px] lg:items-center lg:justify-between lg:px-10 lg:py-8">
+        <header className="sticky top-0 z-50 border-b border-[#EEEAF3]/80 bg-gradient-to-bl from-[#D9F3F5]/95 via-white/95 to-white/95 px-4 pb-5 pt-4 shadow-[0_6px_24px_rgba(35,16,64,.045)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/85 lg:flex lg:min-h-[154px] lg:items-center lg:justify-between lg:px-10 lg:py-8">
           <div className="flex items-center justify-between gap-3 lg:hidden">
             <div className="flex min-w-0 items-center gap-3">
               {/* The Koombo logo is shown here on mobile only; desktop branding lives in the sidebar. */}
@@ -755,11 +739,10 @@ export default function SellerDashboardPage() {
       <div className="flex justify-between text-[11px] text-[#6B6480]">{sales.labels.map((l, i) => <span key={i}>{l}</span>)}</div>
     </section>
 
-    <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2">
       {[
         { label: "Add product", icon: "Plus", color: "bg-[#5420A8]", run: () => router.push("/seller/create-listing") },
         { label: "Manage orders", icon: "Orders", color: "bg-[#0E8C96]", run: () => setTab("Orders") },
-        { label: "Share store", icon: "Share", color: "bg-[#9B2FC4]", run: shareStore },
       ].map((a) => (
         <button key={a.label} type="button" onClick={a.run} className={`${box} flex flex-col items-center gap-2 border-0 px-1 py-3 text-[12px] font-bold leading-tight`}>
           <span className={`grid h-11 w-11 place-items-center rounded-2xl text-white ${a.color}`}><Icon name={a.icon} className="h-6 w-6" /></span>
@@ -1001,39 +984,30 @@ export default function SellerDashboardPage() {
           )}
         </div>
 
-        {shareOpen && (
-          <div className="fixed inset-0 z-[100] flex items-end justify-center bg-[#160B25]/55 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}>
-            <section role="dialog" aria-modal="true" aria-labelledby="share-store-title" className="rise w-full max-w-md rounded-t-[28px] border border-[#EEE8F7] bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-[28px]">
-              <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E5DDED] sm:hidden" />
-              <div className="flex items-start justify-between gap-4">
-                <div><p className="m-0 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#8A7A9D]">Spread the word</p><h2 id="share-store-title" className="mb-1 mt-1 text-xl font-extrabold">Share your store</h2><p className="m-0 text-sm text-[#6B6480]">Choose where you’d like to share your Koombo store.</p></div>
-                <button type="button" onClick={() => setShareOpen(false)} aria-label="Close share options" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-0 bg-[#F4F1F8] text-xl text-[#51445F]">×</button>
-              </div>
-              <div className="mt-5 grid grid-cols-1 gap-2">
-                {shareTargets.map((target) => (
-                  <button key={target.name} type="button" onClick={() => { if (!target.href) { void copyStoreLink(); return; } window.open(target.href, "_blank", "noopener,noreferrer"); setShareOpen(false); }} className="flex min-h-[62px] items-center gap-3 rounded-2xl border border-[#EEEAF3] bg-white px-3 text-left hover:border-[#D9C9EF] hover:bg-[#FBF9FE]">
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-lg font-extrabold text-white ${target.className}`}>{target.icon}</span>
-                    <span className="min-w-0 flex-1"><span className="block text-sm font-extrabold text-[#261638]">{target.name}</span><span className="block text-xs text-[#81758D]">{target.detail}</span></span>
-                    <span className="text-lg text-[#9A8BA8]">›</span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" onClick={() => void copyStoreLink()} className="mt-3 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl border-0 bg-[#5420A8] text-sm font-extrabold text-white shadow-lg shadow-[#5420A8]/20"><Icon name="Share" className="h-4 w-4" /> Copy store link</button>
-            </section>
-          </div>
-        )}
-
-        <nav aria-label="Mobile seller navigation" className="fixed inset-x-0 bottom-0 z-40 mx-auto grid max-w-xl grid-cols-4 gap-1 rounded-t-3xl border border-b-0 border-[#EEEBF6] bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(36,19,63,.12)] backdrop-blur-xl lg:hidden">
+        <nav
+          aria-label="Mobile seller navigation"
+          className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-[60] mx-auto grid w-[calc(100%-24px)] max-w-[440px] grid-cols-4 gap-1 rounded-[28px] border border-white/70 bg-white/90 px-2 py-2 shadow-[0_12px_40px_rgba(25,16,42,.18),0_2px_8px_rgba(25,16,42,.06)] backdrop-blur-2xl lg:hidden"
+        >
           {([ ["Home", "Home", "Home"], ["Listings", "Products", "Listings"], ["Orders", "Orders", "Orders"], ["Insights", "Insights", "Insights"] ] as const).map(([key, label, icon]) => {
             const active = tab === key;
             return (
-              <button key={key} type="button" onClick={() => setTab(key)} aria-current={active ? "page" : undefined}
-                className={`group flex h-[70px] min-w-0 flex-col items-center justify-center gap-1 border-0 bg-transparent p-0 text-[11px] font-extrabold ${active ? "text-[#5420A8]" : "text-[#6B6480] [@media(hover:hover)]:hover:text-[#5420A8]"}`}>
-                <span className={`grid h-8 w-full max-w-[52px] place-items-center rounded-full transition-all duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] ${active ? "bg-[#EFE8FB]" : "[@media(hover:hover)]:group-hover:-translate-y-1 [@media(hover:hover)]:group-hover:bg-[#F6F2FD]"}`}>
-                  <Icon name={icon} active={active} className={`h-6 w-6 transition-transform duration-300 ${active ? "scale-110" : "[@media(hover:hover)]:group-hover:scale-110"}`} />
+              <button
+                key={key}
+                type="button"
+                onClick={() => setTab(key)}
+                aria-current={active ? "page" : undefined}
+                aria-label={label}
+                className={`group relative flex min-h-[58px] min-w-0 flex-col items-center justify-center gap-1 rounded-[21px] border-0 px-1 py-1.5 text-[10px] font-bold tracking-[.01em] transition-all duration-200 ${
+                  active
+                    ? "bg-[#5420A8]/[0.09] text-[#5420A8]"
+                    : "bg-transparent text-[#81798D] hover:bg-[#F7F5FA] hover:text-[#5420A8]"
+                }`}
+              >
+                <span className={`grid h-7 w-9 place-items-center rounded-full transition-transform duration-200 ${active ? "scale-105" : "group-hover:scale-105"}`}>
+                  <Icon name={icon} active={active} className="h-[21px] w-[21px]" />
                 </span>
-                {label}
-                <span className={`h-[3px] rounded-full bg-[#5420A8] transition-all duration-300 ${active ? "w-6" : "w-0 [@media(hover:hover)]:group-hover:w-3"}`} />
+                <span className="leading-none">{label}</span>
+                <span className={`absolute bottom-1 h-[3px] rounded-full bg-[#5420A8] transition-all duration-200 ${active ? "w-4 opacity-100" : "w-0 opacity-0"}`} />
               </button>
             );
           })}

@@ -75,7 +75,7 @@ function ConnectorSignUpForm() {
     const email = String(form.get('email') || '').trim().toLowerCase();
 
     try {
-      const response = await fetch(`${getApiBaseUrl()}/api/connectors/auth/signup`, {
+      let response = await fetch(`${getApiBaseUrl()}/api/connectors/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -87,7 +87,18 @@ function ConnectorSignUpForm() {
           referredByCode: referredByCode || undefined,
         }),
       });
-      const data: AuthResponse | null = await response.json().catch(() => null);
+      let data: AuthResponse | null = await response.json().catch(() => null);
+      if (response.status === 409 && /email already exists/i.test(data?.error || data?.message || '')) {
+        const existingAccountMessage = data?.error || 'An account already exists for this email. Sign in to continue.';
+        response = await fetch(`${getApiBaseUrl()}/api/connectors/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password }),
+        });
+        data = await response.json().catch(() => null);
+        if (!response.ok) throw new Error(existingAccountMessage);
+      }
       if (!response.ok) throw new Error(data?.error || data?.message || `Account creation failed (${response.status})`);
       if (!data) throw new Error('The server returned an invalid sign-up response.');
       finishSignIn(data);
